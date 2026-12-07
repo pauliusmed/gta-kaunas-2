@@ -14,7 +14,7 @@
 
 ## Kur vyksta vertimai ir kas oficialu
 
-- Vertimo tekstai rengiami atskiroje, **privačioje `gta6-lt` pipeline** (ji nėra vieša). Šiame repo yra tik paruoštas `packs/lt_ui.bin`, `lt_hook.dll` ir platinimo įrankiai.
+- **Vertimų upstream / oficialus vertimų šaltinis — privati `gta6-lt` pipeline** (ji nėra vieša). Šis repo yra oficialus tik **paruošto mod'o platinimui**: `packs/lt_ui.bin`, `lt_hook.dll`, `Play-LT.cmd`.
 - **Oficialūs `GTA Kaunas 2` release'ai — tik šiame repo:** https://github.com/pauliusmed/gta-kaunas-2/releases. Kiti veidrodžiai, perpublikavimai ar puslapiai su tuo pačiu pavadinimu nėra oficialūs.
 - **Žaidimo** oficialus šaltinis — Rockstar Games / Take-Two Interactive. Šis projektas nėra oficialus ir neplatina žaidimo failų.
 
