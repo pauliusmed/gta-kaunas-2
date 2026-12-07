@@ -14,7 +14,7 @@
 
 ## Būsena
 
-0.1.0 — **privatus staging**. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` mods-loader kelias dar netestuotas švariame LARP — prieš public būtina testuoti.
+0.1.0 — **beta, LARP-only**. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` stock LARP mods-loader kelias dar netestuotas — jei jis neveikia, naudok rankinį įdiegimą arba injector kelią. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
 
 ## Reikalavimai
 
@@ -70,7 +70,7 @@ set VICTORY_ARABIC_REPORT=<kelias>\logs\arabic_report.json
 | Nėra lietuviško teksto | `logs\lt_hook.log` neturi `įdiegta 3 hook'ai` → hook neįkeltas; patikrink LARP mods loaderį, `LARP_NO_MODS`, `LT_HOOK_DELAY_MS=12000`. |
 | `pack_path` tuščias / pack neįkeltas | `VICTORY_ARABIC_PACK` nenustatytas arba blogas kelias; naudok `Play-LT.cmd`. |
 | Crash starte | `LT_HOOK_DELAY_MS` per mažas / hook patchina per anksti; naudok 12000 ms. |
-| Hook neįsikrauna | LARP build'as be mods loaderio; naudok injector'iaus kelią (ne 0.1.0) arba LARP v1.2.4. |
+| Hook neįsikrauna | LARP build'as be mods loaderio arba `launch.ps1` turi `LARP_NO_MODS=1`; naudok stock `launch.ps1` arba injector kelią. |
 | Kitos klaidos | Žr. `logs\lt_hook.log` ir `logs\arabic_report.json`; atidaryk issue su logais. |
 
 ## Suderinamumas
