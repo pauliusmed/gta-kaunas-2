@@ -111,3 +111,5 @@ set VICTORY_ARABIC_REPORT=<kelias>\logs\arabic_report.json
 Tai neoficialus, nekomercinis fanų vertimas. Nesusijęs su Rockstar Games ar Take-Two Interactive. Repo neplatina jokių žaidimo failų, raktų ar DRM apeities priemonių. Naudoti galima tik su teisėtai turima žaidimo kopija. Jei esate teisių savininkas ir norite pašalinti turinį, susisiekite — turinys bus pašalintas.
 
 **GTA Kaunas 2** yra bendruomenės projekto pavadinimas, ne atskiras žaidimas ir ne oficialus „Grand Theft Auto“ produktas.
+
+Build **1.0.2.1** nurodytas tik kaip suderinamumo žymė; projektas neplatina žaidimo failų ir nėra oficialus to build'o platinimo kanalas.

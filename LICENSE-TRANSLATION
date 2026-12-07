@@ -1,10 +1,12 @@
 # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 
-Vertimo tekstai (`data/ui_work.tsv`, `data/full_work.tsv`, `data/glossary.tsv`,
-`packs/lt_ui.bin`) licencijuojami pagal **CC BY-NC-SA 4.0**.
+The original Lithuanian translation strings in `packs/lt_ui.bin` and the original
+`assets/logo.svg` are licensed under **CC BY-NC-SA 4.0**.
 
-Originalus `assets/logo.svg` fanų logotipas taip pat licencijuojamas pagal
-**CC BY-NC-SA 4.0**.
+This license applies only to the project's original contributions. It does not
+apply to any Grand Theft Auto VI game text, assets, trademarks or other
+copyrights, which remain the property of Rockstar Games / Take-Two Interactive.
+This repository does not include game files or extracted game text.
 
 Santrauka (ne teisinis tekstas):
 
@@ -13,7 +15,3 @@ Santrauka (ne teisinis tekstas):
 - **SA** — išvestinius darbus platink ta pačia licencija.
 
 Pilnas tekstas: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
-
-Ši licencija **netaikoma** `data/en-US.tsv` — tai žaidimo autorių tekstas, saugomas
-Rockstar Games / Take-Two Interactive autorių teisių, ir jis čia yra tik kaip
-vertimo šaltinis, neplatinamas kaip savarankiškas kūrinys.
