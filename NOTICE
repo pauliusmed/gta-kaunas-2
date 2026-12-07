@@ -14,6 +14,11 @@ This repository is a non-commercial fan translation project.
   The modified source is distributed under GPL-3.0 in this repository.
 - **Arabic hook reference:** the full-length text lookup approach follows
   **Tetn5/GTA6-Arabic** (https://github.com/Tetn5/GTA6-Arabic). Credit to the author.
+- **Injector:** `tools/lt-inject` is an original GPL-3.0-or-later utility;
+  source and binary are included. No game files are distributed.
+- **Legacy sources:** VIctory / VIctory-NVIDIA and the Arabic hook are historical
+  references for the text-hook technique. No VIctory binaries are distributed;
+  the supported runtime is LARP.
 - **Game data:** no game files (`*.rpf`, executables, textures, audio) or
   extracted game text are distributed here. The translation pack contains only
   hashes and Lithuanian strings.

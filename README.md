@@ -16,7 +16,8 @@
 
 - `lt_hook.dll` — runtime hook, keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo pack'as (hash → LT tekstas).
-- `Play-LT.cmd` — paleidiklis, įkeliantis hook'ą į LARP ir nustatantis reikiamus kintamuosius.
+- `Play-LT.cmd` — paleidiklis, kuris per `tools/lt-inject/lt-inject.exe` įkelia `lt_hook.dll` į LARP.
+- `tools/lt-inject/` — GPL-3.0 portatyvus injector'ius (source + binary).
 - `hook/` — GPL-3.0 hook'o šaltinis.
 - **Jokių žaidimo failų** (RPF, exe, tekstūrų, audio) repozitorijoje nėra.
 
@@ -33,7 +34,7 @@
 
 ## Būsena
 
-0.1.0 — **beta, LARP-only**. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` stock LARP mods-loader kelias dar netestuotas — jei jis neveikia, naudok rankinį įdiegimą arba injector kelią. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
+0.1.1 — **beta, LARP-only**. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` / `Play-LT-inject.ps1` dabar naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; scripto sintaksė ir injector smoke testas atlikti, bet pilnas žaidimo paleidimas dar netestuotas. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
 
 ## Reikalavimai
 
@@ -41,70 +42,70 @@
 - Windows 10/11 x64.
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.4 Windows NVIDIA** (testuota su v1.2.4).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
-- LARP `mods` loaderis turi būti įjungtas (stock `series-x.cmd`; ne `LARP_NO_MODS=1`).
+- LARP `mods` loader'is **nereikalingas** — injector'ius įkelia hook'ą tiesiai į `larp.exe`.
 
 ## Įdiegimas
 
 1. Atsisiųsk naujausią release arba nusiklonuok repo.
-2. Įsitikink, kad LARP veikia be modų (`series-x.cmd`).
+2. Įsitikink, kad LARP jau sukonfigūruotas (`game-dir.txt` arba `options.ini` turi game_dir) ir veikia be modų.
 3. Paleisk **`Play-LT.cmd`**.
-   - Jis suras `%LOCALAPPDATA%\CNF-Larp-Community` arba `CNF-Larp`.
-   - Nukopijuos `mods\lt_hook.dll` į LARP `mods\` (jei buvo — padarys `.backup-last`).
+   - Jis suras `%LOCALAPPDATA%\CNF-Larp-Community` arba `CNF-Larp` (kitu atveju paklaus kelio).
    - Nustatys `LT_HOOK_DELAY_MS=12000`, `VICTORY_ARABIC_PACK`, `DARNER_HOME`, `VICTORY_ARABIC_REPORT`.
-   - Paleis `series-x.cmd`.
+   - Per `tools\lt-inject\lt-inject.exe` įkels `mods\lt_hook.dll` į `larp.exe`; **nieko nekopijuos į LARP `mods`**.
+   - Paleis žaidimą ir lauks pabaigos.
 4. Pirmas startas gali ilgiau krautis (shader cache); leisk baigti.
 
-## Rankinis įdiegimas
+Papildomi parametrai: `Play-LT.cmd -SeriesS`, `Play-LT.cmd -Intro` ir `Play-LT.cmd -DryRun` (tik parodyti kelius ir argumentus, nieko nepaleisti).
 
-1. Nukopijuok `mods\lt_hook.dll` į `<LARP>\mods\lt_hook.dll`.
-2. Prieš `series-x.cmd` nustatyk:
+## Rankinis paleidimas
 
-```cmd
-set LT_HOOK_DELAY_MS=12000
-set VICTORY_ARABIC_PACK=<kelias>\packs\lt_ui.bin
-set DARNER_HOME=<kelias>\
-set VICTORY_ARABIC_REPORT=<kelias>\logs\arabic_report.json
+Jei `Play-LT.cmd` netinka, paleisk:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Play-LT-inject.ps1
 ```
 
-3. Paleisk `<LARP>\series-x.cmd`.
-
-**Nenaudok `LARP_NO_MODS=1`** — jis išjungia LARP mods loaderį, ir hook'as neįsikraus. Jei naudoji `lt-inject` su `LARP_NO_MODS=1`, tai kitas kelias; `Play-LT.cmd` jo nenaudoja.
+arba naudok `tools\lt-inject\lt-inject.exe` su `LT_INJECT_TARGET` (LARP `bin\larp.exe`) ir `LT_INJECT_DLL` (absoliutus `mods\lt_hook.dll` kelias), perduodant tuos pačius argumentus, kuriuos LARP `launch.ps1` perduoda `larp.exe`.
 
 ## Patikra
 
 - `logs\lt_hook.log` — turi būti `įdiegta 3 hook'ai`.
 - `logs\arabic_report.json` — `pack_entries=556494`, `hooks_installed=3`, `hook_hits_total` auga.
+- `logs\play.log` — injector'iaus ir žaidimo išvestis.
 - Žaidime: meniu ir dialogų tekstai lietuviški.
 
 ## Šalinimas
 
-- Ištrink `<LARP>\mods\lt_hook.dll`.
-- Ištrink `logs\` (neprivaloma).
+- Ištrink šį mod'o katalogą.
+- LARP `mods` kataloge nieko nebuvo įrašyta, tad ten nieko trinti nereikia.
 - Žaidimo failai nekeičiami.
 
 ## Trikčių sprendimas
 
 | Simptomas | Priežastis / sprendimas |
 |---|---|
-| Nėra lietuviško teksto | `logs\lt_hook.log` neturi `įdiegta 3 hook'ai` → hook neįkeltas; patikrink LARP mods loaderį, `LARP_NO_MODS`, `LT_HOOK_DELAY_MS=12000`. |
+| Nėra lietuviško teksto | `logs\lt_hook.log` neturi `įdiegta 3 hook'ai` → hook neįkeltas. Patikrink `LT_HOOK_DELAY_MS=12000` ir `tools\lt-inject\lt-inject.exe`. |
 | `pack_path` tuščias / pack neįkeltas | `VICTORY_ARABIC_PACK` nenustatytas arba blogas kelias; naudok `Play-LT.cmd`. |
 | Crash starte | `LT_HOOK_DELAY_MS` per mažas / hook patchina per anksti; naudok 12000 ms. |
-| Hook neįsikrauna | LARP build'as be mods loaderio arba `launch.ps1` turi `LARP_NO_MODS=1`; naudok stock `launch.ps1` arba injector kelią. |
-| Kitos klaidos | Žr. `logs\lt_hook.log` ir `logs\arabic_report.json`; atidaryk issue su logais. |
+| `CreateProcessW` / `larp.exe` klaida | Blogas LARP kelias arba `bin\larp.exe` nėra; paleisk `Play-LT.cmd -DryRun` ir patikrink. |
+| `game_scarlett_master.exe` nerastas | LARP `game-dir.txt` / `options.ini` `game_dir` neteisingas; paleisk LARP `configure.cmd`. |
+| Kitos klaidos | Žr. `logs\lt_hook.log`, `logs\arabic_report.json`, `logs\play.log`; atidaryk issue su logais. |
 
 ## Suderinamumas
 
 - Game build **1.0.2.1**, image `b99f876b74d4a77f`.
-- LARP **v1.2.3/v1.2.4 Windows NVIDIA** — testuota v1.2.4.
+- LARP **v1.2.3/v1.2.4 Windows NVIDIA** — testuota v1.2.4; stock ir community LARP, nes injector'ius nepriklauso nuo mods loader'io.
 - Darner / ReVictory / VIctory — hook source turi jų image vardus, bet šiame release netestuota.
 - Kitas game build — hook neinstaliuosis (`hook_error`).
 
 ## Licencijos
 
 - Hook kodas: **GPL-3.0** (`LICENSE`).
+- Injector (`tools/lt-inject`): **GPL-3.0-or-later**; source ir binary įtraukti.
 - Vertimo tekstai / `packs/lt_ui.bin`: **CC BY-NC-SA 4.0** (`LICENSE-TRANSLATION`).
+- Originalus `assets/logo.svg`: **CC BY-NC-SA 4.0**.
 - Žaidimo tekstas ir prekės ženklai: Rockstar Games / Take-Two; šis repo jų neplatina.
-- `NOTICE` — Mandy / Leonida, Tetn5 / GTA6-Arabic ir kiti creditai.
+- `NOTICE` — Mandy / Leonida, Tetn5 / GTA6-Arabic, VIctory kaip istorinis šaltinis ir kiti creditai.
 
 ## Teisinė pastaba
 

@@ -3,10 +3,12 @@ data/
 *.tsv
 *.rpf
 *.exe
+!tools/lt-inject/lt-inject.exe
 *.pdb
 pack/
 Videos/
 
 # Build / runtime
 hook/target/
+tools/lt-inject/target/
 logs/

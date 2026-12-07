@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-08
+
+- Įtrauktas portatyvus `lt-inject` (`tools/lt-inject`, source + binary, GPL-3.0-or-later).
+- `Play-LT.cmd` dabar naudoja injector'iu, o ne LARP mods loader'į; veikia su stock ir community LARP.
+- `Play-LT-inject.ps1`: nuskaito `game-dir.txt` / `options.ini`, nustato LARP env, injectina `mods\lt_hook.dll`; `-SeriesS`, `-Intro`, `-DryRun`.
+- Smoke testas: injector suleido `dummy.dll` į `ping.exe`; scripto `-DryRun` OK. Pilnas žaidimo paleidimas dar netestuotas.
+- `NOTICE`: pridėtas injector creditas ir VIctory kaip istorinis šaltinis; jokių VIctory binary.
+
 ## 0.1.0 — 2026-12-08
 
 - Pirmas 0.1.0 beta: **GTA Kaunas 2**.

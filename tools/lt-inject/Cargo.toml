@@ -1,0 +1,21 @@
+[package]
+name = "lt-inject"
+version = "0.1.0"
+edition = "2024"
+description = "Starts a LARP-compatible larp.exe suspended and loads a mod DLL into it."
+license = "GPL-3.0-or-later"
+
+[dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
