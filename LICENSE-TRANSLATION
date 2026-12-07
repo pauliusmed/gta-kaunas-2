@@ -1,0 +1,16 @@
+# Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+
+Vertimo tekstai (`data/ui_work.tsv`, `data/full_work.tsv`, `data/glossary.tsv`,
+`packs/lt_ui.bin`) licencijuojami pagal **CC BY-NC-SA 4.0**.
+
+Santrauka (ne teisinis tekstas):
+
+- **BY** — nurodyk autorių ir šaltinį.
+- **NC** — negalima naudoti komerciniams tikslams.
+- **SA** — išvestinius darbus platink ta pačia licencija.
+
+Pilnas tekstas: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Ši licencija **netaikoma** `data/en-US.tsv` — tai žaidimo autorių tekstas, saugomas
+Rockstar Games / Take-Two Interactive autorių teisių, ir jis čia yra tik kaip
+vertimo šaltinis, neplatinamas kaip savarankiškas kūrinys.

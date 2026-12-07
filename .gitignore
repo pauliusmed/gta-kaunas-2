@@ -1,0 +1,12 @@
+# Never publish game data or extracted text
+data/
+*.tsv
+*.rpf
+*.exe
+*.pdb
+pack/
+Videos/
+
+# Build / runtime
+hook/target/
+logs/
