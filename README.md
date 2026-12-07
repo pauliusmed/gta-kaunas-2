@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="GTA Kaunas 2 — unofficial Lithuanian translation" width="720">
+</p>
+
+<p align="center">
+  <a href="https://discord.com/invite/VhahX7hMwZ"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white" alt="Discord"></a>
+</p>
+
 # GTA Kaunas 2
 
 **Neoficialus GTA VI lietuvių kalbos vertimo modas. Tai ne atskiras žaidimas.**
@@ -11,6 +19,11 @@
 - `Play-LT.cmd` — paleidiklis, įkeliantis hook'ą į LARP ir nustatantis reikiamus kintamuosius.
 - `hook/` — GPL-3.0 hook'o šaltinis.
 - **Jokių žaidimo failų** (RPF, exe, tekstūrų, audio) repozitorijoje nėra.
+
+## Bendruomenė
+
+- **Discord:** https://discord.com/invite/VhahX7hMwZ
+- **Problemos / pasiūlymai:** GitHub Issues.
 
 ## Kur vyksta vertimai ir kas oficialu
 
