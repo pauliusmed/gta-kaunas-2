@@ -8,13 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("GTA Kaunas 2")]
-[assembly: AssemblyDescription("Neoficialus GTA VI modų launcheris")]
-[assembly: AssemblyProduct("GTA Kaunas 2")]
-[assembly: AssemblyCompany("GTA Kaunas 2 community")]
+[assembly: AssemblyTitle("GTA KAUNAS 2")]
+[assembly: AssemblyDescription("GTA KAUNAS 2 - neoficialus GTA VI modų launcheris")]
+[assembly: AssemblyProduct("GTA KAUNAS 2")]
+[assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.2.1.0")]
+[assembly: AssemblyFileVersion("0.2.1.0")]
 
 namespace GtaKaunas
 {
@@ -49,7 +49,7 @@ namespace GtaKaunas
                 || (!File.Exists(Path.Combine(_root, @"mods\lt_hook.dll")) && File.Exists(Path.Combine(_root, "lt_fp.dll")));
             _dll = _camera ? Path.Combine(_root, "lt_fp.dll") : Path.Combine(_root, @"mods\lt_hook.dll");
 
-            Text = _camera ? "GTA Kaunas 2 - pirmo asmens kamera" : "GTA Kaunas 2 - lietuviu kalba";
+            Text = _camera ? "GTA KAUNAS 2 - KAMERA" : "GTA KAUNAS 2";
             ClientSize = new Size(660, 500);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -172,7 +172,7 @@ namespace GtaKaunas
             Controls.Add(close);
 
             Label version = new Label();
-            version.Text = "v0.2.0 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.1 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.SetBounds(320, 462, 190, 20);

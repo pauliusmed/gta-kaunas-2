@@ -16,7 +16,7 @@
 
 - `lt_hook.dll` — runtime hook, keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo pack'as (hash → LT tekstas).
-- **`GTA-Kaunas.exe`** — pagrindinis kelias: portatyvus grafinis launcheris (be installerio). Paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų. Tas pats exe naudojamas ir kameros pakete (`first-person-vi`) — ten jis atpažįsta `lt_fp.dll` ir rodo kameros langą.
+- **`GTA KAUNAS 2.exe`** — pagrindinis kelias: portatyvus grafinis launcheris (be installerio). Paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų. Tas pats exe naudojamas ir kameros pakete (`first-person-vi`) — ten jis atpažįsta `lt_fp.dll` ir rodo kameros langą.
 - `GTA-Kaunas.cmd` — tas pats konsolinis kelias / atsarginis variantas, jei `.exe` neveikia.
 - `launcher/` — GPL-3.0 launcherio C# šaltinis ir `build.ps1`.
 - `Attach-LT.cmd` — senas vardas, dabar tik nukreipia į `GTA-Kaunas.cmd`.
@@ -33,13 +33,13 @@
 
 ## Kur vyksta vertimai ir kas oficialu
 
-- Vertimo darbai atliekami **projekto upstream**; šis repo yra oficialus **paruošto mod'o platinimo** kanalas: `packs/lt_ui.bin`, `lt_hook.dll`, `GTA-Kaunas.exe`.
+- Vertimo darbai atliekami **projekto upstream**; šis repo yra oficialus **paruošto mod'o platinimo** kanalas: `packs/lt_ui.bin`, `lt_hook.dll`, `GTA KAUNAS 2.exe`.
 - **Oficialūs `GTA Kaunas 2` release'ai — tik šiame repo:** https://github.com/pauliusmed/gta-kaunas-2/releases. Kiti veidrodžiai, perpublikavimai ar puslapiai su tuo pačiu pavadinimu nėra oficialūs.
 - **Žaidimo** oficialus šaltinis — Rockstar Games / Take-Two Interactive. Šis projektas nėra oficialus ir neplatina žaidimo failų.
 
 ## Būsena
 
-0.2.0 — **beta, LARP-only**. `GTA-Kaunas.exe` yra pagrindinis kelias: portatyvus grafinis launcheris su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Tas pats exe kameros pakete įkelia `lt_fp.dll`. Nereikia installerio, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Išbandyta su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai).
+0.2.1 — **beta, LARP-only**. Launcheris ir failas vadinasi **`GTA KAUNAS 2.exe`** (0.2.0 buvo `GTA-Kaunas.exe`). Portatyvus grafinis launcheris su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Tas pats exe kameros pakete įkelia `lt_fp.dll`. Nereikia installerio, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); launcherio GUI — su testiniu `larp.exe` taikiniu.
 
 ## Reikalavimai
 
@@ -54,10 +54,10 @@
 1. Išpakuok šį paketą kur nors, kur jo neperrašys LARP atnaujinimas.
 2. Paleisk žaidimą **kaip įprastai** — `series-x.cmd`, AmericasLauncher, bet kuris paleidiklis.
 3. Palauk, kol `larp.exe` veikia (jei ką tik paleidai, `GTA-Kaunas` palauks iki 12 s, kol praeis ankstyvas starto patikrinimas).
-4. Dukart spausk **`GTA-Kaunas.exe`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
+4. Dukart spausk **`GTA KAUNAS 2.exe`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
 5. Atidaryk meniu ar telefoną **iš naujo** — jau atvaizduotas tekstas gali likti angliškas.
 
-Nereikia nieko instaliuoti, kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injector'iaus ranka. `GTA-Kaunas.exe` turi injektorių viduje ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, launcheris laukia iki 5 min. ir parodo, ką daryti. Windows SmartScreen gali parodyti „Unknown publisher“ — spausk „More info“ → „Run anyway“. Jei antivirusas ištrina exe, atkurk jį iš karantino ir leisk; patikrink SHA-256 iš release.
+Nereikia nieko instaliuoti, kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injector'iaus ranka. `GTA KAUNAS 2.exe` turi injektorių viduje ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, launcheris laukia iki 5 min. ir parodo, ką daryti. Windows SmartScreen gali parodyti „Unknown publisher“ — spausk „More info“ → „Run anyway“. Jei antivirusas ištrina exe, atkurk jį iš karantino ir leisk; patikrink SHA-256 iš release.
 
 ## Paleidimas per Play-LT (alternatyva)
 
@@ -99,8 +99,8 @@ arba naudok `tools\lt-inject\lt-inject.exe` su `LT_INJECT_TARGET` (LARP `bin\lar
 
 | Simptomas | Priežastis / sprendimas |
 |---|---|
-| Nėra lietuviško teksto | `logs\lt_hook.log` neturi `įdiegta 3 hook'ai` → hook neįkeltas. Patikrink `GTA-Kaunas.exe` rezultatą; `.cmd` kelyje — `LT_HOOK_DELAY_MS=12000` ir `tools\lt-inject\lt-inject.exe`. |
-| Antivirusas ištrina arba blokuoja `GTA-Kaunas.exe` | Tai injektorius, todėl behavior shield gali klaidingai žymėti (`IDP.Generic`). Atkurk iš karantino, leisk failą, palygink SHA-256 su release. Jei blokuoja toliau — naudok `GTA-Kaunas.cmd` arba `Play-LT.cmd`. |
+| Nėra lietuviško teksto | `logs\lt_hook.log` neturi `įdiegta 3 hook'ai` → hook neįkeltas. Patikrink `GTA KAUNAS 2.exe` rezultatą; `.cmd` kelyje — `LT_HOOK_DELAY_MS=12000` ir `tools\lt-inject\lt-inject.exe`. |
+| Antivirusas ištrina arba blokuoja `GTA KAUNAS 2.exe` | Tai injektorius, todėl behavior shield gali klaidingai žymėti (`IDP.Generic`). Atkurk iš karantino, leisk failą, palygink SHA-256 su release. Jei blokuoja toliau — naudok `GTA-Kaunas.cmd` arba `Play-LT.cmd`. |
 | `pack_path` tuščias / pack neįkeltas | `VICTORY_ARABIC_PACK` nenustatytas arba blogas kelias; naudok `Play-LT.cmd`. |
 | Crash starte | `LT_HOOK_DELAY_MS` per mažas / hook patchina per anksti; naudok 12000 ms. |
 | `CreateProcessW` / `larp.exe` klaida | Blogas LARP kelias arba `bin\larp.exe` nėra; paleisk `Play-LT.cmd -DryRun` ir patikrink. |

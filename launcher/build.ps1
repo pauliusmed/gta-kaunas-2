@@ -4,7 +4,7 @@ $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
 if (-not (Test-Path $csc)) { throw 'C# compiler (csc.exe) not found.' }
 
-$out = Join-Path $root 'GTA-Kaunas.exe'
+$out = Join-Path $root 'GTA KAUNAS 2.exe'
 $source = Join-Path $PSScriptRoot 'GTA-Kaunas.cs'
 $icon = Join-Path $root 'assets\gta-kaunas.ico'
 $manifest = Join-Path $PSScriptRoot 'app.manifest'

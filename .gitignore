@@ -4,6 +4,7 @@ data/
 *.rpf
 *.exe
 !GTA-Kaunas.exe
+!GTA KAUNAS 2.exe
 !tools/lt-inject/lt-inject.exe
 !tools/lt-attach/lt-attach.exe
 *.pdb

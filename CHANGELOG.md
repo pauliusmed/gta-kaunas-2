@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-08
+
+- Launcheris pervadintas į **`GTA KAUNAS 2.exe`**; lango pavadinimas ir assembly metadata — **GTA KAUNAS 2**.
+- 0.2.0 injekcijos logika nepakito; tas pats exe abiejuose paketuose (kameros režimas pagal `lt_fp.dll`).
+- Hook, pack ir `lt_fp.dll` nepakito.
+
 ## 0.2.0 — 2026-12-08
 
 - **`GTA-Kaunas.exe`** — portatyvus grafinis launcheris (WinForms, .NET Framework 4.8): logotipas, būsena, instrukcijos, automatinis `larp.exe` aptikimas, klaidų pranešimai. Be installerio, be konsolės.
