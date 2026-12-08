@@ -16,7 +16,9 @@
 
 - `lt_hook.dll` — runtime hook, keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo pack'as (hash → LT tekstas).
-- `Play-LT.cmd` — paleidiklis, kuris per `tools/lt-inject/lt-inject.exe` įkelia `lt_hook.dll` į LARP.
+- **`Attach-LT.cmd`** — rekomenduojamas kelias: paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų.
+- `tools/lt-attach/` — GPL-3.0 portatyvus attach įrankis (source + binary).
+- `Play-LT.cmd` — alternatyvus paleidiklis, kuris per `tools/lt-inject/lt-inject.exe` įkelia `lt_hook.dll` paleidžiant LARP.
 - `tools/lt-inject/` — GPL-3.0 portatyvus injector'ius (source + binary).
 - `hook/` — GPL-3.0 hook'o šaltinis.
 - **Jokių žaidimo failų** (RPF, exe, tekstūrų, audio) repozitorijoje nėra.
@@ -34,7 +36,7 @@
 
 ## Būsena
 
-0.1.2 — **beta, LARP-only**. 0.1.1 kodas nepakito; šiame release pašalintas tikslus žaidimo build numeris ir image hash iš viešų tekstų. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4 ir v1.2.6-rc.1, 2026-12-08). `Play-LT.cmd` / `Play-LT-inject.ps1` naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; pilnas paleidimas išbandytas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai). Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
+0.1.3 — **beta, LARP-only**. `Attach-LT.cmd` įkelia `lt_hook.dll` į jau veikiantį `larp.exe`; hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. `Play-LT.cmd` / `Play-LT-inject.ps1` lieka kaip alternatyva paleidžiant per injector'ų. Išbandyta su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai; attach kelias — stock paleidimas + `Attach-LT`). Kiti runner'iai (Darner, ReVictory) — planuojami, netestuoti.
 
 ## Reikalavimai
 
@@ -42,9 +44,19 @@
 - Windows 10/11 x64.
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** (testuota su v1.2.4 ir v1.2.6-rc.1).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
-- LARP `mods` loader'is **nereikalingas** — injector'ius įkelia hook'ą tiesiai į `larp.exe`.
+- LARP `mods` loader'is **nereikalingas** — hook'ą įkelia `Attach-LT` arba `Play-LT` tiesiai į `larp.exe`.
 
-## Įdiegimas
+## Paleidus žaidimą (rekomenduojama)
+
+1. Išpakuok šį paketą kur nors, kur jo neperrašys LARP atnaujinimas.
+2. Paleisk žaidimą **kaip įprastai** — `series-x.cmd`, AmericasLauncher, bet kuris paleidiklis.
+3. Palauk, kol `larp.exe` veikia (jei ką tik paleidai, `Attach-LT` palauks iki 12 s, kol praeis ankstyvas starto patikrinimas).
+4. Dukart spausk **`Attach-LT.cmd`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
+5. Atidaryk meniu ar telefoną **iš naujo** — jau atvaizduotas tekstas gali likti angliškas.
+
+Nereikia kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injector'iaus ranka. `Attach-LT` naudoja `tools\lt-attach\lt-attach.exe` ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, scriptas pasakys „paleisk žaidimą pirmiausia“.
+
+## Paleidimas per Play-LT (alternatyva)
 
 1. Atsisiųsk naujausią release arba nusiklonuok repo.
 2. Įsitikink, kad LARP jau sukonfigūruotas (`game-dir.txt` arba `options.ini` turi game_dir) ir veikia be modų.
@@ -69,10 +81,10 @@ arba naudok `tools\lt-inject\lt-inject.exe` su `LT_INJECT_TARGET` (LARP `bin\lar
 
 ## Patikra
 
-- `logs\lt_hook.log` — turi būti `įdiegta 3 hook'ai`.
-- `logs\arabic_report.json` — `pack_entries=556494`, `hooks_installed=3`, `hook_hits_total` auga.
-- `logs\play.log` — injector'iaus ir žaidimo išvestis.
-- Žaidime: meniu ir dialogų tekstai lietuviški.
+- `%LOCALAPPDATA%\darner\logs\lt_hook.log` (arba `<paketas>\logs\lt_hook.log`, jei naudojai `Play-LT`) — turi būti `įdiegta 3 hook'ai`.
+- `%LOCALAPPDATA%\darner\arabic_report.json` — `pack_entries=556494`, `hooks_installed=3`, `pack_path` turi rodyti į `packs\lt_ui.bin`, `hook_hits_total` auga.
+- `%LOCALAPPDATA%\CNF-Larp-Community\logs\play.log` — LARP išvestis.
+- Žaidime: UI tekstai (meniu, telefonas, pranešimai) lietuviški; dialogai/subtitrai gali likti EN, nes `lt_ui` yra UI pack'as.
 
 ## Šalinimas
 

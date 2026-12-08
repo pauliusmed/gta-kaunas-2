@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-12-08
+
+- `Attach-LT.cmd` / `tools/lt-attach`: `lt_hook.dll` įkeliamas į **jau veikiantį** `larp.exe`; nereikia injector'iaus komandos ar LARP `mods` katalogo.
+- `lt_hook` pats suranda `packs/lt_ui.bin` pagal DLL vietą (`mods\..\packs\lt_ui.bin`), todėl attach kelyje nereikia `VICTORY_ARABIC_PACK`.
+- Hook: 239 616 B, SHA-256 `8D032EB0C74F4068ACF71C0FC65A7BD684C247E317DD771A7A8C935CFA32F2AF`; pack v7 ir `lt-inject` nepakito.
+- Išbandyta: stock LARP v1.2.6-rc.1 paleidimas + `Attach-LT` → 3 hook'ai, pack rastas; atskirai `Attach-FP` → kamera įdiegta.
+
 ## 0.1.2 — 2026-12-08
 
 - Dokumentacijos pataisa: iš viešų README ir release tekstų pašalintas tikslus žaidimo build numeris ir image hash. Kodo build patikra nepakito; netinkamas build'as atmetamas (`hook_error`).

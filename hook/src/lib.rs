@@ -13,14 +13,15 @@
 #[path = "arabic.rs"]
 mod arabic;
 
-use std::ffi::c_void;
+use std::ffi::{c_void, OsString};
 use std::io::Write;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use windows_sys::Win32::Foundation::CloseHandle;
-use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
 use windows_sys::Win32::System::Threading::CreateThread;
 
 /// Žaidimo atvaizdo vardai, kuriuos runner'ių loaderiai sukuria iš originalo hash'o pirmų 16
@@ -59,6 +60,10 @@ const SITE_C_SIG: [u8; 12] =
 /// `Play-LT.cmd` always passes an absolute path via `VICTORY_ARABIC_PACK`; this fallback
 /// is relative to the process working directory and contains no machine-specific path.
 const DEFAULT_PACK: &str = "lt_ui.bin";
+
+/// Savo DLL rankena (DllMain `instance`), kad `default_pack` galėtų rasti pack'ą
+/// šalia DLL arba `..\packs\` kataloge.
+static INSTANCE: AtomicIsize = AtomicIsize::new(0);
 
 /// Kiek laukti žaidimo atvaizdo, jei loader pranešimų užregistruoti nepavyko.
 const POLL_LIMIT: Duration = Duration::from_secs(180);
@@ -114,6 +119,7 @@ unsafe extern "system" {
 unsafe extern "system" fn DllMain(_instance: *const c_void, reason: u32, _reserved: *const c_void) -> i32 {
     const DLL_PROCESS_ATTACH: u32 = 1;
     if reason == DLL_PROCESS_ATTACH {
+        INSTANCE.store(_instance as isize, Ordering::Release);
         // Jokio darbo loader spynoje: savo thread'as paruošia paketą ir užregistruoja pranešimą.
         // SAFETY: thread'ą kurti ir jo deskriptorių uždaryti iš DllMain galima.
         unsafe {
@@ -167,12 +173,40 @@ fn init() {
     }
 }
 
+/// Pack'as, kai `DARNER_ARABIC_PACK` / `VICTORY_ARABIC_PACK` nenurodytas:
+/// ieškoma šalia DLL (`lt_ui.bin`), tada `..\packs\lt_ui.bin` (paketo išdėstymas),
+/// tada `..\lt_ui.bin`; galiausiai lieka CWD fallback.
+fn default_pack() -> OsString {
+    let instance = INSTANCE.load(Ordering::Acquire) as *mut c_void;
+    if !instance.is_null() {
+        let mut buf = vec![0u16; 32768];
+        // SAFETY: `instance` — šios DLL rankena; buferis pakankamas ilgam keliui.
+        let len = unsafe { GetModuleFileNameW(instance, buf.as_mut_ptr(), buf.len() as u32) };
+        if len > 0 {
+            let dll = PathBuf::from(String::from_utf16_lossy(&buf[..len as usize]));
+            if let Some(dir) = dll.parent() {
+                let candidates = [
+                    dir.join("lt_ui.bin"),
+                    dir.join("..").join("packs").join("lt_ui.bin"),
+                    dir.join("..").join("lt_ui.bin"),
+                ];
+                for candidate in candidates {
+                    if candidate.is_file() {
+                        return candidate.into_os_string();
+                    }
+                }
+            }
+        }
+    }
+    DEFAULT_PACK.into()
+}
+
 /// Paketas ir režimas: `DARNER_ARABIC_*`, paskui `VICTORY_ARABIC_*`, paskui numatytasis paketas.
 /// `arabic.rs` skaito `VICTORY_ARABIC_*`, tad trūkstamus vardus prilyginame jiems.
 fn configure_env() {
     let pack = std::env::var_os("DARNER_ARABIC_PACK")
         .or_else(|| std::env::var_os("VICTORY_ARABIC_PACK"))
-        .unwrap_or_else(|| DEFAULT_PACK.into());
+        .unwrap_or_else(default_pack);
     let mode = std::env::var_os("DARNER_ARABIC_MODE")
         .or_else(|| std::env::var_os("VICTORY_ARABIC_MODE"))
         .unwrap_or_else(|| "hook".into());
