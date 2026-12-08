@@ -16,13 +16,10 @@
 
 - `lt_hook.dll` — hook'as, veikiantis žaidimo vykdymo metu ir keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo paketas (hash → lietuviškas tekstas).
-- **`GTA KAUNAS 2.exe`** — pagrindinis kelias: portatyvus grafinis paleidiklis (be diegimo programos). Paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; rankinių veiksmų nereikia. Kameros modas turi atskirą anglišką `first-person-vi.exe` — jame „GTA Kaunas“ nėra.
-- `GTA-Kaunas.cmd` — konsolinis kelias ir atsarginis variantas, jei `.exe` neveikia.
-- `launcher/` — GPL-3.0 paleidiklio C# šaltinis ir `build.ps1`.
-- `Attach-LT.cmd` — senas vardas, dabar tik nukreipia į `GTA-Kaunas.cmd`.
-- `tools/lt-attach/` — GPL-3.0 portatyvus prijungimo įrankis (šaltinis ir sukompiliuotas failas), naudojamas `.cmd` kelyje.
-- `Play-LT.cmd` — alternatyvus paleidiklis, kuris per `tools/lt-inject/lt-inject.exe` įkelia `lt_hook.dll` paleidžiant LARP.
-- `tools/lt-inject/` — GPL-3.0 portatyvus injektorius (šaltinis ir sukompiliuotas failas).
+- **`GTA KAUNAS 2.cmd`** — pagrindinis kelias: įdiegia `lt_hook.dll` ir `lt_ui.bin` į LARP `mods` / `packs`, nustato `LT_HOOK_DELAY_MS=12000` ir paleidžia žaidimą. Modą įkelia pats LARP mods loader'is, todėl nereikia injektoriaus exe.
+- `mods/lt_hook.dll` — vertimo hook'as, kurį įkelia LARP.
+- `packs/lt_ui.bin` — vertimo paketas; hook'as jį suranda pagal DLL vietą.
+- `GTA-Kaunas.cmd` / `Play-LT.cmd` — seni injektoriaus keliai; palikti tik istorinis atsarginis variantas.
 - `hook/` — GPL-3.0 hook'o šaltinis.
 - **Jokių žaidimo failų** (RPF, exe, tekstūrų, garso) repozitorijoje nėra.
 
@@ -33,13 +30,13 @@
 
 ## Kur vyksta vertimai ir kas oficialu
 
-- Vertimo darbai atliekami **pagrindinėje projekto saugykloje**; ši repozitorija yra oficialus **paruošto modifikacijos paketo platinimo** kanalas: `packs/lt_ui.bin`, `lt_hook.dll`, `GTA KAUNAS 2.exe`.
+- Vertimo darbai atliekami **pagrindinėje projekto saugykloje**; ši repozitorija yra oficialus **paruošto modifikacijos paketo platinimo** kanalas: `packs/lt_ui.bin`, `lt_hook.dll`, `GTA KAUNAS 2.cmd`.
 - **Oficialūs „GTA Kaunas 2“ leidimai — tik šioje repozitorijoje:** https://github.com/pauliusmed/gta-kaunas-2/releases. Kiti veidrodžiai, perpublikavimai ar puslapiai su tuo pačiu pavadinimu nėra oficialūs.
 - **Žaidimo** oficialus šaltinis — „Rockstar Games“ / „Take-Two Interactive“. Šis projektas nėra oficialus ir neplatina žaidimo failų.
 
 ## Būsena
 
-0.3.1 — **beta**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis. Jei žaidimas nepaleistas, jis rodo „Žaidimas nepaleistas“ ir **kas 30 s patikrina iš naujo**; žaidimui pasirodžius įkelia `lt_hook.dll` automatiškai. Langas visada viršuje, kad būtų matomas net per pilno ekrano žaidimą; uždaryti galima X, mygtuku „Uždaryti“ arba Esc. Paleidiklis atpažįsta **LARP, Darner, ReVictory ir VIctory** procesus; LARP — testuota, kiti — netestuoti. Po sėkmės langas pats užsidaro po 5 s. Kameros modas turi atskirą anglišką `first-person-vi.exe`. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą ir patikrina žaidimo build'ą.
+0.4.0 — **beta**. Pagrindinis kelias — **`GTA KAUNAS 2.cmd`**: įdiegia `lt_hook.dll` ir `lt_ui.bin` į LARP `mods` / `packs`, nustato `LT_HOOK_DELAY_MS=12000` ir paleidžia žaidimą. Modą įkelia pats LARP mods loader'is, todėl nereikia jokio injektoriaus exe ir Avast neturi ko suspenduoti. Pirmą kartą paleidus, sukuriamos `.bak` atsarginės kopijos. Jei LARP nerastas, batch paprašo kelio. Kameros modas turi atskirą anglišką `first-person-vi.exe` (kamera dar naudoja injektorių).
 
 ## Reikalavimai
 
@@ -50,15 +47,16 @@
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
 - LARP modifikacijų įkėlėjas **nereikalingas** — hook'ą įkelia `GTA KAUNAS 2.exe` arba `Play-LT` tiesiai į `larp.exe`.
 
-## Paleidus žaidimą (rekomenduojama)
+## Paleidimas (rekomenduojama)
 
 1. Išpakuok šį paketą kur nors, kur jo neperrašys LARP atnaujinimas.
-2. Paleisk žaidimą **kaip įprastai** — `series-x.cmd`, „AmericasLauncher“ ar bet kurį kitą paleidiklį.
-3. Palauk, kol `larp.exe` veikia (jei ką tik paleidai, `GTA KAUNAS 2.exe` palauks iki 12 s, kol praeis ankstyvas starto patikrinimas).
-4. Dukart spausk **`GTA KAUNAS 2.exe`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
-5. Atidaryk meniu ar telefoną **iš naujo** — jau atvaizduotas tekstas gali likti angliškas.
+2. Dukart spausk **`GTA KAUNAS 2.cmd`**.
+3. Jis suras LARP, įdės `lt_hook.dll` į `%LOCALAPPDATA%\CNF-Larp-Community\mods`, `lt_ui.bin` į `packs`, nustatys `LT_HOOK_DELAY_MS=12000` ir paleis žaidimą.
+4. Žaidime atidaryk meniu ar telefoną **iš naujo** — tekstai turi būti lietuviški.
 
-Nereikia nieko diegti, kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injektoriaus ranka. `GTA KAUNAS 2.exe` turi injektorių viduje ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, paleidiklis laukia iki 5 min. ir parodo, ką daryti. Windows SmartScreen gali parodyti „Unknown publisher“ — spausk „More info“ → „Run anyway“. Jei antivirusas ištrina exe, atkurk jį iš karantino ir leisk; patikrink SHA-256 iš leidimo.
+Nereikia jokio atskiro exe, `lt-attach.exe` ar `LARP_NO_MODS`. Batch pats išvalo `LARP_NO_MODS`, kad LARP mods loader'is veiktų. Jei nori tik įdiegti be paleidimo: `GTA KAUNAS 2.cmd -InstallOnly`.
+
+Seni injektoriaus keliai (`GTA-Kaunas.cmd`, `Play-LT.cmd`) palikti tik kaip istorinis atsarginis variantas; jų nenaudok, nes Avast gali suspenduoti procesą.
 
 ## Paleidimas per Play-LT (alternatyva)
 

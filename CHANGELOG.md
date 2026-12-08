@@ -1,5 +1,13 @@
 # Pakeitimų žurnalas
 
+## 0.4.0 — 2026-12-08
+
+- Pagrindinis kelias — **`GTA KAUNAS 2.cmd`**: įdiegia `lt_hook.dll` / `lt_ui.bin` į LARP `mods` / `packs`, nustato `LT_HOOK_DELAY_MS=12000` ir paleidžia žaidimą. Modą įkelia LARP mods loader'is — jokio injektoriaus, jokio Avast suspendavimo.
+- Pirmą kartą sukuriamos `.bak` atsarginės kopijos; jei failai jau tokie patys, nebekopijuojama.
+- `-InstallOnly` parametras įdiegia be paleidimo.
+- Seni injektoriaus exe/cmd palikti tik istorinis atsarginis variantas.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.3.1 — 2026-12-08
 
 - Jei žaidimas nepaleistas, programa rodo „Žaidimas nepaleistas“ ir kas 30 s patikrina iš naujo; žaidimui pasirodžius įkelia automatiškai.
