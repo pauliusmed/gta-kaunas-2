@@ -1,4 +1,4 @@
-<p align="center">
+o <p align="center">
   <img src="assets/logo.svg" alt="GTA Kaunas 2 — neoficialus lietuvių kalbos vertimas" width="720">
 </p>
 
@@ -21,11 +21,9 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.0`), skirtas Xb
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`**.
-3. Paleidėjas automatiškai suras LARP, įdiegs `lt_hook.dll` ir `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`, nustatys `LT_HOOK_DELAY_MS=12000` ir paleis žaidimą.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
+3. Paleiskite žaidimą per savo įprastą LARP launcherį.
 4. Žaidime atidarykite meniu arba telefoną iš naujo — tekstai bus lietuviški.
-
-Tik įdiegti be žaidimo paleidimo: `GTA KAUNAS 2.cmd -InstallOnly`.
 
 ## Struktūra
 

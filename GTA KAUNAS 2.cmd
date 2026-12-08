@@ -57,16 +57,7 @@ if errorlevel 1 (
 echo   Vertimas paruoštas.
 echo.
 
-if /I "%~1"=="-InstallOnly" (
-    echo   Įdiegta. Paleiskite žaidimą per GTA KAUNAS 2.cmd.
-    pause
-    exit /b 0
-)
-
-set "LT_HOOK_DELAY_MS=12000"
-set "LARP_NO_MODS="
-echo   Paleidžiama GTA VI...
+echo   Įdiegta. Dabar paleiskite žaidimą per savo LARP launcherį.
 echo.
-timeout /t 2 /nobreak >nul
-start "" /min "%LARP%\series-x.cmd"
+pause
 exit /b 0
