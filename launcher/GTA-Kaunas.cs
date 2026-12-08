@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.8.0")]
-[assembly: AssemblyFileVersion("0.2.8.0")]
+[assembly: AssemblyVersion("0.2.9.0")]
+[assembly: AssemblyFileVersion("0.2.9.0")]
 
 namespace GtaKaunas
 {
@@ -43,6 +43,7 @@ namespace GtaKaunas
         private readonly string _logPath;
         private readonly bool _camera;
         private CancellationTokenSource _cancel;
+        private System.Windows.Forms.Timer _autoClose;
         private bool _closing;
         private bool _busy;
 
@@ -234,7 +235,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.8 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.9 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -289,24 +290,27 @@ namespace GtaKaunas
             Log("start; exe=" + Application.ExecutablePath);
             _cancel = new CancellationTokenSource();
             CancellationToken token = _cancel.Token;
-            _retry.Text = "Atšaukti laukimą";
+            _retry.Text = "Bandyti dar kartą";
             _errorBox.Visible = false;
             _errorBox.Text = "";
             _progress.Visible = true;
-            SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87), "Laukiu, kol bus paleistas larp.exe (GTA VI). Jei norite nustoti laukti, spauskite „Atšaukti laukimą“.");
+            SetStatus("Tikrinu žaidimą...", Color.FromArgb(255, 200, 87), "Pirma paleiskite GTA VI, palaukite meniu, tada paleiskite šią programą.");
             try
             {
                 if (!File.Exists(_dll)) throw new FileNotFoundException("Trūksta failo: " + _dll);
 
-                Process game = await WaitForGame(TimeSpan.FromMinutes(5), token);
+                Process game = FindLarp();
                 if (game == null)
                 {
-                    SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Paleiskite GTA VI ir spauskite „Bandyti dar kartą“.");
+                    Log("game not running");
+                    SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Pirma paleiskite GTA VI, palaukite meniu, tada spauskite „Bandyti dar kartą“.");
+                    _warning.Text = "Pirma žaidimas, tada GTA KAUNAS 2.";
+                    _warning.ForeColor = Color.FromArgb(255, 209, 102);
                     return;
                 }
 
-                _retry.Text = "Bandyti dar kartą";
-                _retry.Enabled = false;
+                _retry.Text = "Atšaukti laukimą";
+                _retry.Enabled = true;
                 string gamePath = "";
                 try { gamePath = game.MainModule.FileName; } catch { }
                 Log("found larp pid=" + game.Id + " path=" + gamePath);
@@ -332,6 +336,8 @@ namespace GtaKaunas
                 }
 
                 SetStatus(_camera ? "Įkeliu kamerą..." : "Įkeliu vertimą...", Color.FromArgb(91, 192, 235), _camera ? "Įkeliu lt_fp.dll į larp.exe." : "Įkeliu lt_hook.dll į larp.exe.");
+                _retry.Text = "Bandyti dar kartą";
+                _retry.Enabled = false;
                 Log("injecting " + _dll);
                 DateTime reportBefore = GetReportTime();
                 string output = "";
@@ -368,8 +374,9 @@ namespace GtaKaunas
                 {
                     SetStatus("SĖKMĖ! Vertimas įkeltas", Color.FromArgb(124, 240, 176), "Atidarykite žaidimo meniu ar telefoną iš naujo. Jau atvaizduotas tekstas gali likti angliškas.");
                 }
-                _warning.Text = "Galite uždaryti šį langą.";
+                _warning.Text = "Galite uždaryti šį langą. Jis užsidarys po 5 s.";
                 _warning.ForeColor = Color.FromArgb(124, 240, 176);
+                ScheduleAutoClose();
             }
             catch (OperationCanceledException)
             {
@@ -394,6 +401,18 @@ namespace GtaKaunas
                 }
                 if (_cancel != null) { _cancel.Dispose(); _cancel = null; }
             }
+        }
+
+        private void ScheduleAutoClose()
+        {
+            try
+            {
+                _autoClose = new System.Windows.Forms.Timer();
+                _autoClose.Interval = 5000;
+                _autoClose.Tick += delegate { _autoClose.Stop(); Close(); };
+                _autoClose.Start();
+            }
+            catch { }
         }
 
         private void Log(string message)
@@ -447,27 +466,6 @@ namespace GtaKaunas
                 await Task.Delay(500, token);
             }
             return false;
-        }
-
-        private async Task<Process> WaitForGame(TimeSpan timeout, CancellationToken token)
-        {
-            DateTime deadline = DateTime.UtcNow + timeout;
-            DateTime nextNotice = DateTime.UtcNow.AddSeconds(10);
-            while (DateTime.UtcNow < deadline)
-            {
-                token.ThrowIfCancellationRequested();
-                Process found = FindLarp();
-                if (found != null) return found;
-                if (DateTime.UtcNow >= nextNotice)
-                {
-                    int left = Math.Max(0, (int)(deadline - DateTime.UtcNow).TotalSeconds);
-                    SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87),
-                        "GTA VI dar nepaleistas. Laukdamas dar " + left + " s. Spauskite „Atšaukti laukimą“, jei norite nustoti laukti.");
-                    nextNotice = DateTime.UtcNow.AddSeconds(10);
-                }
-                await Task.Delay(500, token);
-            }
-            return null;
         }
 
         private Process FindLarp()
@@ -629,6 +627,7 @@ namespace GtaKaunas
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             _closing = true;
+            if (_autoClose != null) { try { _autoClose.Stop(); } catch { } }
             if (_cancel != null) { try { _cancel.Cancel(); } catch { } }
             base.OnFormClosing(e);
         }

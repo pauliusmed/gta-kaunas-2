@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.2.9 — 2026-12-08
+
+- Jei žaidimas nepaleistas, programa iš karto rodo „Žaidimas nepaleistas“ ir prašo pirmiau paleisti GTA VI; nebelaukia 5 min.
+- Po sėkmingo įkėlimo ir hook'ų patikros langas pats užsidaro po 5 s.
+- Laukiama tik tada, kai `larp.exe` jau veikia, bet dar kraunasi (atmintis >1,5 GB arba iki 2 min.).
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.8 — 2026-12-08
 
 - Prieš įkėlimą laukiama, kol `larp.exe` naudos daugiau kaip 1,5 GB atminties (žaidimo atvaizdas sukrautas) arba iki 2 min. Tai sustabdo per ankstyvą įkėlimą, po kurio hook'ai neįsiregistruodavo.
