@@ -34,13 +34,13 @@
 
 ## Būsena
 
-0.1.2 — **beta, LARP-only**. 0.1.1 kodas nepakito; šiame release pašalintas tikslus žaidimo build numeris ir image hash iš viešų tekstų. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` / `Play-LT-inject.ps1` naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; scripto sintaksė ir injector smoke testas atlikti, bet pilnas žaidimo paleidimas dar netestuotas. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
+0.1.2 — **beta, LARP-only**. 0.1.1 kodas nepakito; šiame release pašalintas tikslus žaidimo build numeris ir image hash iš viešų tekstų. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4 ir v1.2.6-rc.1, 2026-12-08). `Play-LT.cmd` / `Play-LT-inject.ps1` naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; pilnas paleidimas išbandytas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai). Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
 
 ## Reikalavimai
 
 - Teisėtai turima GTA VI Xbox Series X|S kopija. Palaikomą build'ą hook'as patikrina paleidimo metu; netinkamą build'ą atmeta (`hook_error`) ir žaidimo nekeičia.
 - Windows 10/11 x64.
-- LARP (LarpCity / CNF) **v1.2.3–v1.2.4 Windows NVIDIA** (testuota su v1.2.4).
+- LARP (LarpCity / CNF) **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** (testuota su v1.2.4 ir v1.2.6-rc.1).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
 - LARP `mods` loader'is **nereikalingas** — injector'ius įkelia hook'ą tiesiai į `larp.exe`.
 
@@ -94,7 +94,7 @@ arba naudok `tools\lt-inject\lt-inject.exe` su `LT_INJECT_TARGET` (LARP `bin\lar
 ## Suderinamumas
 
 - Palaikomas build'as tikrinamas pagal žaidimo atvaizdą paleidimo metu; netinkamas build'as atmetamas (`hook_error`).
-- LARP **v1.2.3/v1.2.4 Windows NVIDIA** — testuota v1.2.4; stock ir community LARP, nes injector'ius nepriklauso nuo mods loader'io.
+- LARP **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** — testuota v1.2.4 ir v1.2.6-rc.1; stock ir community LARP, nes injector'ius nepriklauso nuo mods loader'io.
 - Darner / ReVictory / VIctory — hook source turi jų image vardus, bet šiame release netestuota.
 - Kitas game build — hook neinstaliuosis (`hook_error`).
 
