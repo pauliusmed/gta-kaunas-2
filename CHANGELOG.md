@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.2.8 — 2026-12-08
+
+- Prieš įkėlimą laukiama, kol `larp.exe` naudos daugiau kaip 1,5 GB atminties (žaidimo atvaizdas sukrautas) arba iki 2 min. Tai sustabdo per ankstyvą įkėlimą, po kurio hook'ai neįsiregistruodavo.
+- Po įkėlimo tikrinamas `arabic_report.json`; „SĖKMĖ“ rodoma tik kai `hooks_installed >= 3`, kitu atveju rodomas įspėjimas, o ne klaidinga sėkmė.
+- Visi veiksmai (rastas procesas, atmintis, įkėlimas, hook'ų būsena) rašomi `launcher.log` šalia exe.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.7 — 2026-12-08
 
 - Uždarius langą (X arba „Uždaryti“) jokie foniniai atnaujinimai nebevykdomi, todėl nebelieka galimo klaidos dialogo po uždarymo.

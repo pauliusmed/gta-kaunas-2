@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.7.0")]
-[assembly: AssemblyFileVersion("0.2.7.0")]
+[assembly: AssemblyVersion("0.2.8.0")]
+[assembly: AssemblyFileVersion("0.2.8.0")]
 
 namespace GtaKaunas
 {
@@ -40,6 +40,7 @@ namespace GtaKaunas
         private readonly Button _retry;
         private readonly string _root;
         private readonly string _dll;
+        private readonly string _logPath;
         private readonly bool _camera;
         private CancellationTokenSource _cancel;
         private bool _closing;
@@ -48,6 +49,7 @@ namespace GtaKaunas
         public MainForm()
         {
             _root = Application.StartupPath;
+            _logPath = Path.Combine(_root, "launcher.log");
             _camera = Path.GetFileName(Application.ExecutablePath).IndexOf("Kamera", StringComparison.OrdinalIgnoreCase) >= 0
                 || (!File.Exists(Path.Combine(_root, @"mods\lt_hook.dll")) && File.Exists(Path.Combine(_root, "lt_fp.dll")));
             _dll = _camera ? Path.Combine(_root, "lt_fp.dll") : Path.Combine(_root, @"mods\lt_hook.dll");
@@ -232,7 +234,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.7 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.8 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -284,6 +286,7 @@ namespace GtaKaunas
         {
             if (_busy) return;
             _busy = true;
+            Log("start; exe=" + Application.ExecutablePath);
             _cancel = new CancellationTokenSource();
             CancellationToken token = _cancel.Token;
             _retry.Text = "Atšaukti laukimą";
@@ -304,23 +307,33 @@ namespace GtaKaunas
 
                 _retry.Text = "Bandyti dar kartą";
                 _retry.Enabled = false;
+                string gamePath = "";
+                try { gamePath = game.MainModule.FileName; } catch { }
+                Log("found larp pid=" + game.Id + " path=" + gamePath);
                 SetStatus("Radau žaidimą", Color.FromArgb(124, 240, 176), "larp.exe PID " + game.Id + ". Ruošiuosi įkelti " + (_camera ? "kamerą." : "vertimą."));
 
-                // Palaukiame, kol žaidimas sukurs langą ir praeis ankstyvą starto patikrinimą.
-                for (int i = 0; i < 90; i++)
+                // Palaukiame, kol žaidimas sukraus atvaizdą (didelė atmintis) arba sukurs langą.
+                for (int i = 0; i < 180; i++)
                 {
-                    bool windowReady = true;
-                    bool oldEnough;
+                    token.ThrowIfCancellationRequested();
+                    bool windowReady = false;
+                    long memory = 0;
+                    double age = 0;
                     try { windowReady = game.MainWindowHandle != IntPtr.Zero; } catch { }
-                    try { oldEnough = (DateTime.Now - game.StartTime).TotalSeconds >= 12; }
-                    catch { oldEnough = i >= 12; }
-                    if (oldEnough && (windowReady || i >= 30)) break;
+                    try { memory = game.WorkingSet64; } catch { }
+                    try { age = (DateTime.Now - game.StartTime).TotalSeconds; } catch { age = i; }
+                    bool ready = age >= 15 && (memory > 1500000000 || (windowReady && age >= 20));
+                    if (ready) { Log("game ready; age=" + (int)age + " memory=" + memory + " window=" + windowReady); break; }
+                    if (i >= 120) { Log("game readiness timeout; age=" + (int)age + " memory=" + memory + " window=" + windowReady); break; }
+                    if (i % 10 == 0) Log("waiting for game; age=" + (int)age + " memory=" + memory + " window=" + windowReady);
                     SetStatus("Laukiu žaidimo paruošimo", Color.FromArgb(255, 200, 87),
-                        "Palaukite, kol GTA VI parodys savo langą. Laukdamas dar " + (90 - i) + " s.");
+                        "Palaukite, kol GTA VI užsikraus. Laukdamas dar " + (180 - i) + " s.");
                     await Task.Delay(1000, token);
                 }
 
                 SetStatus(_camera ? "Įkeliu kamerą..." : "Įkeliu vertimą...", Color.FromArgb(91, 192, 235), _camera ? "Įkeliu lt_fp.dll į larp.exe." : "Įkeliu lt_hook.dll į larp.exe.");
+                Log("injecting " + _dll);
+                DateTime reportBefore = GetReportTime();
                 string output = "";
                 int code = await Task.Run(() =>
                 {
@@ -331,7 +344,19 @@ namespace GtaKaunas
                 });
                 if (code != 0)
                 {
+                    Log("inject failed: " + output);
                     ShowError((_camera ? "Nepavyko įkelti kameros (exit " : "Nepavyko įkelti vertimo (exit ") + code + ").", output);
+                    return;
+                }
+                Log("inject ok");
+
+                if (!_camera && !await WaitForTranslationHooks(token, reportBefore))
+                {
+                    Log("translation hooks not installed");
+                    SetStatus("Modas įkeltas, bet vertimas dar neaktyvus", Color.FromArgb(255, 200, 87),
+                        "Palaukite, kol žaidimas bus meniu, ir paleiskite launcherį dar kartą. Jei nepadeda, žr. launcher.log ir lt_hook.log.");
+                    _warning.Text = "Vertimas dar neįsijungė. Neuždarykite žaidimo — pirmiau pabandykite dar kartą.";
+                    _warning.ForeColor = Color.FromArgb(255, 209, 102);
                     return;
                 }
 
@@ -369,6 +394,59 @@ namespace GtaKaunas
                 }
                 if (_cancel != null) { _cancel.Dispose(); _cancel = null; }
             }
+        }
+
+        private void Log(string message)
+        {
+            try { File.AppendAllText(_logPath, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + message + "\r\n"); } catch { }
+        }
+
+        private static string HookReportPath
+        {
+            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"darner\arabic_report.json"); }
+        }
+
+        private static DateTime GetReportTime()
+        {
+            try { return File.GetLastWriteTimeUtc(HookReportPath); } catch { return DateTime.MinValue; }
+        }
+
+        private static bool TryReadHookStatus(out int hooks)
+        {
+            hooks = -1;
+            try
+            {
+                if (!File.Exists(HookReportPath)) return false;
+                string text = File.ReadAllText(HookReportPath);
+                int index = text.IndexOf("\"hooks_installed\"");
+                if (index < 0) return false;
+                int colon = text.IndexOf(':', index);
+                if (colon < 0) return false;
+                int start = colon + 1;
+                while (start < text.Length && !char.IsDigit(text[start])) start++;
+                int end = start;
+                while (end < text.Length && char.IsDigit(text[end])) end++;
+                if (start == end) return false;
+                hooks = int.Parse(text.Substring(start, end - start));
+                return true;
+            }
+            catch { return false; }
+        }
+
+        private async Task<bool> WaitForTranslationHooks(CancellationToken token, DateTime reportBefore)
+        {
+            for (int i = 0; i < 60; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                int hooks;
+                if (File.Exists(HookReportPath) && GetReportTime() > reportBefore && TryReadHookStatus(out hooks) && hooks >= 3)
+                {
+                    Log("translation hooks installed: " + hooks);
+                    return true;
+                }
+                await Task.Delay(500, token);
+            }
+            return false;
         }
 
         private async Task<Process> WaitForGame(TimeSpan timeout, CancellationToken token)
