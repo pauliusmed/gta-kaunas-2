@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.1 — 2026-12-08
+
+- Trumpa pauzė prieš paleidimą pakeista iš `timeout` į `ping -n 3`, kad batch veiktų ne tik dukart spustelėjus, bet ir iš kitų scenarijų (kur `timeout` atmeta nukreipimą).
+- `GTA KAUNAS 2.cmd` ir `first-person-vi.cmd` atnaujinti; modų failai nepakito.
+
 ## 0.4.0 — 2026-12-08
 
 - Pagrindinis kelias — **`GTA KAUNAS 2.cmd`**: įdiegia `lt_hook.dll` / `lt_ui.bin` į LARP `mods` / `packs`, nustato `LT_HOOK_DELAY_MS=12000` ir paleidžia žaidimą. Modą įkelia LARP mods loader'is — jokio injektoriaus, jokio Avast suspendavimo.

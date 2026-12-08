@@ -8,7 +8,7 @@ o <p align="center">
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.0`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.1`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -22,7 +22,7 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.0`), skirtas Xb
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
 2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
-3. Paleiskite žaidimą per **AmericasLauncher**.
+3. Batch pats paleidžia žaidimą per `series-x.cmd`; po pirmo įdiegimo žaidimą galite paleisti ir įprastai.
 4. Žaidime atidarykite meniu arba telefoną iš naujo — tekstai bus lietuviški.
 
 ## Struktūra
