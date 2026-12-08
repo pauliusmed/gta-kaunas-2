@@ -22,7 +22,7 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.0`), skirtas Xb
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
 2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
-3. Paleiskite žaidimą per savo įprastą LARP launcherį.
+3. Paleiskite žaidimą per **AmericasLauncher**.
 4. Žaidime atidarykite meniu arba telefoną iš naujo — tekstai bus lietuviški.
 
 ## Struktūra
