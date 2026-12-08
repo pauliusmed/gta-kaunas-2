@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.5.0")]
-[assembly: AssemblyFileVersion("0.2.5.0")]
+[assembly: AssemblyVersion("0.2.6.0")]
+[assembly: AssemblyFileVersion("0.2.6.0")]
 
 namespace GtaKaunas
 {
@@ -232,7 +232,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.5 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.6 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -305,22 +305,31 @@ namespace GtaKaunas
                 _retry.Text = "Bandyti dar kartą";
                 _retry.Enabled = false;
                 SetStatus("Radau žaidimą", Color.FromArgb(124, 240, 176), "larp.exe PID " + game.Id + ". Ruošiuosi įkelti " + (_camera ? "kamerą." : "vertimą."));
-                double age = 0;
-                try { age = (DateTime.Now - game.StartTime).TotalSeconds; } catch { age = 0; }
-                if (age < 12)
+
+                // Palaukiame, kol žaidimas sukurs langą ir praeis ankstyvą starto patikrinimą.
+                for (int i = 0; i < 90; i++)
                 {
-                    int wait = (int)(12 - age) + 1;
-                    for (int i = wait; i > 0; i--)
-                    {
-                        SetStatus("Laukiu starto patikrinimo", Color.FromArgb(255, 200, 87), "Dar " + i + " s, kad žaidimas praeitų ankstyvą patikrinimą.");
-                        await Task.Delay(1000, token);
-                    }
+                    bool windowReady = true;
+                    bool oldEnough;
+                    try { windowReady = game.MainWindowHandle != IntPtr.Zero; } catch { }
+                    try { oldEnough = (DateTime.Now - game.StartTime).TotalSeconds >= 12; }
+                    catch { oldEnough = i >= 12; }
+                    if (oldEnough && (windowReady || i >= 30)) break;
+                    SetStatus("Laukiu žaidimo paruošimo", Color.FromArgb(255, 200, 87),
+                        "Palaukite, kol GTA VI parodys savo langą. Laukdamas dar " + (90 - i) + " s.");
+                    await Task.Delay(1000, token);
                 }
 
                 SetStatus(_camera ? "Įkeliu kamerą..." : "Įkeliu vertimą...", Color.FromArgb(91, 192, 235), _camera ? "Įkeliu lt_fp.dll į larp.exe." : "Įkeliu lt_hook.dll į larp.exe.");
                 _injecting = true;
-                string output;
-                int code = RunInject(game.Id, out output);
+                string output = "";
+                int code = await Task.Run(() =>
+                {
+                    string injectOutput;
+                    int injectCode = RunInject(game.Id, out injectOutput);
+                    output = injectOutput;
+                    return injectCode;
+                });
                 _injecting = false;
                 if (code != 0)
                 {

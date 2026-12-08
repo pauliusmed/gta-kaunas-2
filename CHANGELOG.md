@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.2.6 — 2026-12-08
+
+- DLL įkėlimas atliekamas fone (`Task.Run`), todėl sąsaja neužšąla net kai įkėlimas trunka iki 30 s.
+- Prieš įkeliant palaukiama, kol žaidimas sukurs savo langą ir praeis ankstyvą starto patikrinimą (iki 30 s be lango, ilgiau tik jei žaidimas dar neseniai paleistas).
+- Jei paleidai programą pirmiau nei žaidimą, ji toliau laukia ir įkelia modą, kai žaidimas pasirodo.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.5 — 2026-12-08
 
 - Laukimo metu mygtukas tampa **„Atšaukti laukimą“**; jį paspaudus laukimas nutraukiamas ir parodoma „Laukimas atšauktas“.
