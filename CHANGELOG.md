@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-08
+
+- **`GTA-Kaunas.exe`** — portatyvus grafinis launcheris (WinForms, .NET Framework 4.8): logotipas, būsena, instrukcijos, automatinis `larp.exe` aptikimas, klaidų pranešimai. Be installerio, be konsolės.
+- Injektorius įdėtas į patį exe (`LoadLibraryW` per `CreateRemoteThread`), todėl nebereikia `lt-attach.exe` ar `lt-inject.exe`.
+- `GTA-Kaunas.cmd` / `Attach-LT.cmd` palikti kaip atsarginiai konsoliniai keliai.
+- Hook, pack ir `lt-attach` nepakito nuo 0.1.3. Launcherio šaltinis — `launcher/`.
+- Žinoma: antivirusai gali klaidingai blokuoti injektorių (`IDP.Generic`); žr. README trikčių sprendimą.
+
 ## 0.1.4 — 2026-12-08
 
 - Naujas `GTA-Kaunas.cmd` / `GTA-Kaunas.ps1`: ASCII logotipas, lietuviškos instrukcijos, laukimo / įkėlimo / sėkmės būsenos, aiškus „galite uždaryti langą“.
