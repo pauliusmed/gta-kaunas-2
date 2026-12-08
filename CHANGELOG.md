@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-12-08
+
+- Dokumentacijos pataisa: iš viešų README ir release tekstų pašalintas tikslus žaidimo build numeris ir image hash. Kodo build patikra nepakito; netinkamas build'as atmetamas (`hook_error`).
+- Hook, pack, injector ir jų SHA-256 nepakito.
+
 ## 0.1.1 — 2026-12-08
 
 - Įtrauktas portatyvus `lt-inject` (`tools/lt-inject`, source + binary, GPL-3.0-or-later).

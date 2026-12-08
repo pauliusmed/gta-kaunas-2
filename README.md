@@ -10,7 +10,7 @@
 
 **Neoficialus GTA VI lietuvių kalbos vertimo modas. Tai ne atskiras žaidimas.**
 
-> „GTA Kaunas 2“ yra bendruomenės projekto pavadinimas. Tai vertimo modas, skirtas GTA VI Xbox Series X|S build 1.0.2.1, veikiančiam per LARP (LarpCity / CNF) Windows aplinkoje. Projektas nesusijęs su Rockstar Games ar Take-Two Interactive.
+> „GTA Kaunas 2“ yra bendruomenės projekto pavadinimas. Tai vertimo modas, skirtas GTA VI Xbox Series X|S kopijai, paleidžiamai per LARP (LarpCity / CNF) Windows aplinkoje. Projektas nesusijęs su Rockstar Games ar Take-Two Interactive.
 
 ## Kas tai
 
@@ -34,11 +34,11 @@
 
 ## Būsena
 
-0.1.1 — **beta, LARP-only**. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` / `Play-LT-inject.ps1` dabar naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; scripto sintaksė ir injector smoke testas atlikti, bet pilnas žaidimo paleidimas dar netestuotas. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
+0.1.2 — **beta, LARP-only**. 0.1.1 kodas nepakito; šiame release pašalintas tikslus žaidimo build numeris ir image hash iš viešų tekstų. Hook + pack veikia per injector'iaus kelią (LARP v1.2.4, 2026-12-07). `Play-LT.cmd` / `Play-LT-inject.ps1` naudoja portatyvų `lt-inject` ir nepriklauso nuo LARP mods loader'io; scripto sintaksė ir injector smoke testas atlikti, bet pilnas žaidimo paleidimas dar netestuotas. Kiti runner'iai (Darner, ReVictory) — planuojami, šiame release netestuoti.
 
 ## Reikalavimai
 
-- Teisėtai turima GTA VI Xbox Series X|S kopija, build **1.0.2.1** (game image hash `b99f876b74d4a77f`).
+- Teisėtai turima GTA VI Xbox Series X|S kopija. Palaikomą build'ą hook'as patikrina paleidimo metu; netinkamą build'ą atmeta (`hook_error`) ir žaidimo nekeičia.
 - Windows 10/11 x64.
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.4 Windows NVIDIA** (testuota su v1.2.4).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
@@ -93,7 +93,7 @@ arba naudok `tools\lt-inject\lt-inject.exe` su `LT_INJECT_TARGET` (LARP `bin\lar
 
 ## Suderinamumas
 
-- Game build **1.0.2.1**, image `b99f876b74d4a77f`.
+- Palaikomas build'as tikrinamas pagal žaidimo atvaizdą paleidimo metu; netinkamas build'as atmetamas (`hook_error`).
 - LARP **v1.2.3/v1.2.4 Windows NVIDIA** — testuota v1.2.4; stock ir community LARP, nes injector'ius nepriklauso nuo mods loader'io.
 - Darner / ReVictory / VIctory — hook source turi jų image vardus, bet šiame release netestuota.
 - Kitas game build — hook neinstaliuosis (`hook_error`).
@@ -113,4 +113,4 @@ Tai neoficialus, nekomercinis fanų vertimas. Nesusijęs su Rockstar Games ar Ta
 
 **GTA Kaunas 2** yra bendruomenės projekto pavadinimas, ne atskiras žaidimas ir ne oficialus „Grand Theft Auto“ produktas.
 
-Build **1.0.2.1** nurodytas tik kaip suderinamumo žymė; projektas neplatina žaidimo failų ir nėra oficialus to build'o platinimo kanalas.
+Projektas neplatina žaidimo failų ir nėra oficialus jokio GTA VI build'o platinimo kanalas. Suderinamumą tikrina pats hook'as; jis keičia tik atpažintą build'ą.
