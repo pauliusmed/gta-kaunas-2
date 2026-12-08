@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -13,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.4.0")]
-[assembly: AssemblyFileVersion("0.2.4.0")]
+[assembly: AssemblyVersion("0.2.5.0")]
+[assembly: AssemblyFileVersion("0.2.5.0")]
 
 namespace GtaKaunas
 {
@@ -40,6 +41,8 @@ namespace GtaKaunas
         private readonly string _root;
         private readonly string _dll;
         private readonly bool _camera;
+        private CancellationTokenSource _cancel;
+        private bool _injecting;
         private bool _busy;
 
         public MainForm()
@@ -229,7 +232,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.4 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.5 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -269,6 +272,11 @@ namespace GtaKaunas
 
         private async void RetryClick(object sender, EventArgs e)
         {
+            if (_busy)
+            {
+                if (_cancel != null) _cancel.Cancel();
+                return;
+            }
             await StartFlow();
         }
 
@@ -276,22 +284,26 @@ namespace GtaKaunas
         {
             if (_busy) return;
             _busy = true;
-            _retry.Enabled = false;
+            _cancel = new CancellationTokenSource();
+            CancellationToken token = _cancel.Token;
+            _retry.Text = "Atšaukti laukimą";
             _errorBox.Visible = false;
             _errorBox.Text = "";
             _progress.Visible = true;
-            SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87), "Laukiu, kol bus paleistas larp.exe (GTA VI).");
+            SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87), "Laukiu, kol bus paleistas larp.exe (GTA VI). Jei norite nustoti laukti, spauskite „Atšaukti laukimą“.");
             try
             {
                 if (!File.Exists(_dll)) throw new FileNotFoundException("Trūksta failo: " + _dll);
 
-                Process game = await WaitForGame(TimeSpan.FromMinutes(5));
+                Process game = await WaitForGame(TimeSpan.FromMinutes(5), token);
                 if (game == null)
                 {
                     SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Paleiskite GTA VI ir spauskite „Bandyti dar kartą“.");
                     return;
                 }
 
+                _retry.Text = "Bandyti dar kartą";
+                _retry.Enabled = false;
                 SetStatus("Radau žaidimą", Color.FromArgb(124, 240, 176), "larp.exe PID " + game.Id + ". Ruošiuosi įkelti " + (_camera ? "kamerą." : "vertimą."));
                 double age = 0;
                 try { age = (DateTime.Now - game.StartTime).TotalSeconds; } catch { age = 0; }
@@ -301,13 +313,15 @@ namespace GtaKaunas
                     for (int i = wait; i > 0; i--)
                     {
                         SetStatus("Laukiu starto patikrinimo", Color.FromArgb(255, 200, 87), "Dar " + i + " s, kad žaidimas praeitų ankstyvą patikrinimą.");
-                        await Task.Delay(1000);
+                        await Task.Delay(1000, token);
                     }
                 }
 
                 SetStatus(_camera ? "Įkeliu kamerą..." : "Įkeliu vertimą...", Color.FromArgb(91, 192, 235), _camera ? "Įkeliu lt_fp.dll į larp.exe." : "Įkeliu lt_hook.dll į larp.exe.");
+                _injecting = true;
                 string output;
                 int code = RunInject(game.Id, out output);
+                _injecting = false;
                 if (code != 0)
                 {
                     ShowError((_camera ? "Nepavyko įkelti kameros (exit " : "Nepavyko įkelti vertimo (exit ") + code + ").", output);
@@ -325,34 +339,43 @@ namespace GtaKaunas
                 _warning.Text = "Galite uždaryti šį langą.";
                 _warning.ForeColor = Color.FromArgb(124, 240, 176);
             }
+            catch (OperationCanceledException)
+            {
+                _retry.Text = "Bandyti dar kartą";
+                SetStatus("Laukimas atšauktas", Color.FromArgb(255, 200, 87), "Žaidimas nepaleistas. Paleiskite GTA VI ir spauskite „Bandyti dar kartą“.");
+            }
             catch (Exception ex)
             {
                 ShowError("Įvyko klaida.", ex.Message);
             }
             finally
             {
+                _injecting = false;
                 _progress.Visible = false;
                 _retry.Enabled = true;
+                if (_retry.Text == "Atšaukti laukimą") _retry.Text = "Bandyti dar kartą";
                 _busy = false;
+                if (_cancel != null) { _cancel.Dispose(); _cancel = null; }
             }
         }
 
-        private async Task<Process> WaitForGame(TimeSpan timeout)
+        private async Task<Process> WaitForGame(TimeSpan timeout, CancellationToken token)
         {
             DateTime deadline = DateTime.UtcNow + timeout;
             DateTime nextNotice = DateTime.UtcNow.AddSeconds(10);
             while (DateTime.UtcNow < deadline)
             {
+                token.ThrowIfCancellationRequested();
                 Process found = FindLarp();
                 if (found != null) return found;
                 if (DateTime.UtcNow >= nextNotice)
                 {
                     int left = Math.Max(0, (int)(deadline - DateTime.UtcNow).TotalSeconds);
                     SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87),
-                        "GTA VI dar nepaleistas. Laukdamas dar " + left + " s. Jei žaidimas jau veikia, patikrinkite, ar jis ne kraunasi.");
+                        "GTA VI dar nepaleistas. Laukdamas dar " + left + " s. Spauskite „Atšaukti laukimą“, jei norite nustoti laukti.");
                     nextNotice = DateTime.UtcNow.AddSeconds(10);
                 }
-                await Task.Delay(500);
+                await Task.Delay(500, token);
             }
             return null;
         }
@@ -513,11 +536,12 @@ namespace GtaKaunas
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (_busy)
+            if (_injecting)
             {
-                DialogResult r = MessageBox.Show(this, "Dar vyksta įkėlimas. Uždarius langą įkėlimas gali neįvykti. Uždaryti?", "GTA Kaunas 2", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (r != DialogResult.Yes) e.Cancel = true;
+                DialogResult r = MessageBox.Show(this, "Dar vyksta įkėlimas. Uždarius langą įkėlimas gali neįvykti. Uždaryti?", "GTA KAUNAS 2", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (r != DialogResult.Yes) { e.Cancel = true; return; }
             }
+            if (_cancel != null) { try { _cancel.Cancel(); } catch { } }
             base.OnFormClosing(e);
         }
     }

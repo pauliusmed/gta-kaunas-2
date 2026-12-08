@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.2.5 — 2026-12-08
+
+- Laukimo metu mygtukas tampa **„Atšaukti laukimą“**; jį paspaudus laukimas nutraukiamas ir parodoma „Laukimas atšauktas“.
+- Langą galima uždaryti iš karto, kol laukiama žaidimo; patvirtinimo klausiama tik per patį DLL įkėlimą.
+- Uždarant langą laukimas automatiškai atšaukiamas.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.4 — 2026-12-08
 
 - Sutvarkyta paleidiklio sąsaja: vietoje fiksuotų koordinačių naudojami išdėstymo konteineriai (`TableLayoutPanel`) ir automatiškai besikeičiantys dydžiai, todėl esant didesniam ekrano masteliui tekstai nebekerpami.

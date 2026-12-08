@@ -39,7 +39,7 @@
 
 ## Būsena
 
-0.2.4 — **beta, skirta tik LARP**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). 0.2.4 sutvarkyta sąsaja: tekstai nebekerpami esant didesniam ekrano masteliui, matoma visa informacija; laukiant žaidimo rodomas likęs laikas. Kameros modas turi atskirą anglišką `first-person-vi.exe`; bendro exe nebėra. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); paleidiklio sąsaja ir įkėlimas — su testiniu `larp.exe` taikiniu.
+0.2.5 — **beta, skirta tik LARP**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Jei paleidai prieš žaidimą, jis laukia iki 5 min., rodo likusį laiką ir turi mygtuką **„Atšaukti laukimą“**; langą galima uždaryti bet kada (patvirtinimo klausia tik per patį įkėlimą). Kameros modas turi atskirą anglišką `first-person-vi.exe`; bendro exe nebėra. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); paleidiklio sąsaja, laukimo atšaukimas ir įkėlimas — su testiniu `larp.exe` taikiniu.
 
 ## Reikalavimai
 
