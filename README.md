@@ -16,7 +16,7 @@
 
 - `lt_hook.dll` — runtime hook, keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo pack'as (hash → LT tekstas).
-- **`GTA KAUNAS 2.exe`** — pagrindinis kelias: portatyvus grafinis launcheris (be installerio). Paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų. Tas pats exe naudojamas ir kameros pakete (`first-person-vi`) — ten jis atpažįsta `lt_fp.dll` ir rodo kameros langą.
+- **`GTA KAUNAS 2.exe`** — pagrindinis kelias: portatyvus grafinis launcheris (be installerio). Paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų. Kameros modas turi atskirą, anglišką `first-person-vi.exe` — jame „GTA Kaunas“ nėra.
 - `GTA-Kaunas.cmd` — tas pats konsolinis kelias / atsarginis variantas, jei `.exe` neveikia.
 - `launcher/` — GPL-3.0 launcherio C# šaltinis ir `build.ps1`.
 - `Attach-LT.cmd` — senas vardas, dabar tik nukreipia į `GTA-Kaunas.cmd`.
@@ -39,7 +39,7 @@
 
 ## Būsena
 
-0.2.1 — **beta, LARP-only**. Launcheris ir failas vadinasi **`GTA KAUNAS 2.exe`** (0.2.0 buvo `GTA-Kaunas.exe`). Portatyvus grafinis launcheris su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Tas pats exe kameros pakete įkelia `lt_fp.dll`. Nereikia installerio, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); launcherio GUI — su testiniu `larp.exe` taikiniu.
+0.2.2 — **beta, LARP-only**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis launcheris su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Kameros pakete yra atskiras angliškas `first-person-vi.exe`; bendro exe nebėra. Nereikia installerio, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); launcherio GUI — su testiniu `larp.exe` taikiniu.
 
 ## Reikalavimai
 

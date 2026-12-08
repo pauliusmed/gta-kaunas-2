@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-08
+
+- Kameros modas atskirtas: jo pakete yra savas angliškas **`first-person-vi.exe`**, be „GTA Kaunas“ pavadinimo ir lietuviško UI.
+- `GTA KAUNAS 2.exe` lieka tik vertimo pakete; binary nepakito.
+- Hook, pack ir `lt_fp.dll` nepakito.
+
 ## 0.2.1 — 2026-12-08
 
 - Launcheris pervadintas į **`GTA KAUNAS 2.exe`**; lango pavadinimas ir assembly metadata — **GTA KAUNAS 2**.
