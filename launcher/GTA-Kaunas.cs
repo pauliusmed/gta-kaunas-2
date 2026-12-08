@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.6.0")]
-[assembly: AssemblyFileVersion("0.2.6.0")]
+[assembly: AssemblyVersion("0.2.7.0")]
+[assembly: AssemblyFileVersion("0.2.7.0")]
 
 namespace GtaKaunas
 {
@@ -42,7 +42,7 @@ namespace GtaKaunas
         private readonly string _dll;
         private readonly bool _camera;
         private CancellationTokenSource _cancel;
-        private bool _injecting;
+        private bool _closing;
         private bool _busy;
 
         public MainForm()
@@ -232,7 +232,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.6 · GPL-3.0 · neoficialus";
+            version.Text = "v0.2.7 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -321,7 +321,6 @@ namespace GtaKaunas
                 }
 
                 SetStatus(_camera ? "Įkeliu kamerą..." : "Įkeliu vertimą...", Color.FromArgb(91, 192, 235), _camera ? "Įkeliu lt_fp.dll į larp.exe." : "Įkeliu lt_hook.dll į larp.exe.");
-                _injecting = true;
                 string output = "";
                 int code = await Task.Run(() =>
                 {
@@ -330,7 +329,6 @@ namespace GtaKaunas
                     output = injectOutput;
                     return injectCode;
                 });
-                _injecting = false;
                 if (code != 0)
                 {
                     ShowError((_camera ? "Nepavyko įkelti kameros (exit " : "Nepavyko įkelti vertimo (exit ") + code + ").", output);
@@ -350,8 +348,11 @@ namespace GtaKaunas
             }
             catch (OperationCanceledException)
             {
-                _retry.Text = "Bandyti dar kartą";
-                SetStatus("Laukimas atšauktas", Color.FromArgb(255, 200, 87), "Žaidimas nepaleistas. Paleiskite GTA VI ir spauskite „Bandyti dar kartą“.");
+                if (!_closing && !IsDisposed)
+                {
+                    _retry.Text = "Bandyti dar kartą";
+                    SetStatus("Laukimas atšauktas", Color.FromArgb(255, 200, 87), "Žaidimas nepaleistas. Paleiskite GTA VI ir spauskite „Bandyti dar kartą“.");
+                }
             }
             catch (Exception ex)
             {
@@ -359,11 +360,13 @@ namespace GtaKaunas
             }
             finally
             {
-                _injecting = false;
-                _progress.Visible = false;
-                _retry.Enabled = true;
-                if (_retry.Text == "Atšaukti laukimą") _retry.Text = "Bandyti dar kartą";
-                _busy = false;
+                if (!_closing && !IsDisposed)
+                {
+                        _progress.Visible = false;
+                    _retry.Enabled = true;
+                    if (_retry.Text == "Atšaukti laukimą") _retry.Text = "Bandyti dar kartą";
+                    _busy = false;
+                }
                 if (_cancel != null) { _cancel.Dispose(); _cancel = null; }
             }
         }
@@ -524,6 +527,7 @@ namespace GtaKaunas
 
         private void SetStatus(string status, Color color, string detail)
         {
+            if (_closing || IsDisposed) return;
             _status.Text = status;
             _status.ForeColor = color;
             _detail.Text = detail;
@@ -531,6 +535,7 @@ namespace GtaKaunas
 
         private void ShowError(string message, string details)
         {
+            if (_closing || IsDisposed) return;
             SetStatus("KLAIDA", Color.FromArgb(255, 138, 128), message);
             _warning.Text = "Neuždarykite lango. Palaukite, kol žaidimas bus meniu, ir spauskite „Bandyti dar kartą“.";
             _warning.ForeColor = Color.FromArgb(255, 209, 102);
@@ -545,11 +550,7 @@ namespace GtaKaunas
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (_injecting)
-            {
-                DialogResult r = MessageBox.Show(this, "Dar vyksta įkėlimas. Uždarius langą įkėlimas gali neįvykti. Uždaryti?", "GTA KAUNAS 2", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (r != DialogResult.Yes) { e.Cancel = true; return; }
-            }
+            _closing = true;
             if (_cancel != null) { try { _cancel.Cancel(); } catch { } }
             base.OnFormClosing(e);
         }

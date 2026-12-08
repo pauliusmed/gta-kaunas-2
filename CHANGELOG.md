@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.2.7 — 2026-12-08
+
+- Uždarius langą (X arba „Uždaryti“) jokie foniniai atnaujinimai nebevykdomi, todėl nebelieka galimo klaidos dialogo po uždarymo.
+- Nebeliko uždarymo patvirtinimo per DLL įkėlimą: langas uždaromas iš karto, o įkėlimas žaidimo procese baigiamas savarankiškai.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.6 — 2026-12-08
 
 - DLL įkėlimas atliekamas fone (`Task.Run`), todėl sąsaja neužšąla net kai įkėlimas trunka iki 30 s.
