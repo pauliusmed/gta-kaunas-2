@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$SeriesS,
     [switch]$Intro,
     [switch]$DryRun
@@ -25,7 +25,7 @@ $injector = Join-Path $mod 'tools\lt-inject\lt-inject.exe'
 $logs = Join-Path $mod 'logs'
 
 foreach ($file in @($hook, $pack, $injector)) {
-    if (-not (Test-Path -LiteralPath $file)) { throw "Missing required file: $file" }
+    if (-not (Test-Path -LiteralPath $file)) { throw "Trūksta būtino failo: $file" }
 }
 
 $larp = Join-Path $env:LOCALAPPDATA 'CNF-Larp-Community'
@@ -33,10 +33,10 @@ if (-not (Test-Path -LiteralPath (Join-Path $larp 'bin\larp.exe'))) {
     $larp = Join-Path $env:LOCALAPPDATA 'CNF-Larp'
 }
 if (-not (Test-Path -LiteralPath (Join-Path $larp 'bin\larp.exe'))) {
-    $larp = (Read-Host 'Path to the LARP folder').Trim('"')
+    $larp = (Read-Host 'Kelias iki LARP aplanko').Trim('"')
 }
 if (-not (Test-Path -LiteralPath (Join-Path $larp 'bin\larp.exe'))) {
-    throw "No bin\larp.exe found in: $larp"
+    throw "Nerastas bin\larp.exe: $larp"
 }
 
 $gameFile = Join-Path $larp 'game-dir.txt'
@@ -49,24 +49,24 @@ if (-not $gameDir) {
     $gameDir = Get-IniValue -Path $ini -Key 'game_dir'
 }
 if (-not $gameDir) {
-    throw "No game folder in game-dir.txt or options.ini; run LARP configure.cmd first."
+    throw "Nėra žaidimo aplanko game-dir.txt arba options.ini; pirmiausia paleisk LARP configure.cmd."
 }
 
 $title = Join-Path $gameDir 'game_scarlett_master.exe'
 if (-not (Test-Path -LiteralPath $title)) {
-    throw "No game at: $title"
+    throw "Nerastas žaidimas: $title"
 }
 
 $frameRate = Get-IniValue -Path $ini -Key 'frame_rate'
 if (-not $frameRate) { $frameRate = '60' }
 if ($frameRate -notin @('30', '40', '60')) {
-    throw "options.ini: frame_rate is 30, 40 or 60, not $frameRate"
+    throw "options.ini: frame_rate turi būti 30, 40 arba 60, o ne $frameRate"
 }
 
 $streamBudget = Get-IniValue -Path $ini -Key 'stream_budget'
 if (-not $streamBudget) { $streamBudget = 'default' }
 if ($streamBudget -notmatch '^(default|[1-9][0-9]{0,6})$') {
-    throw "options.ini: stream_budget is default or a number of MB, not $streamBudget"
+    throw "options.ini: stream_budget turi būti default arba skaičius MB, o ne $streamBudget"
 }
 
 $resolution = Get-IniValue -Path $ini -Key 'resolution'
@@ -102,12 +102,12 @@ $log = Join-Path $logs 'play.log'
 $err = "$log.err"
 
 if ($DryRun) {
-    Write-Host "LARP:     $larp"
-    Write-Host "Game:     $title"
-    Write-Host "Injector: $injector"
-    Write-Host "Hook:     $hook"
-    Write-Host "Pack:     $pack"
-    Write-Host "Args:     $($args_ -join ' ')"
+    Write-Host "LARP:       $larp"
+    Write-Host "Žaidimas:   $title"
+    Write-Host "Injektorius: $injector"
+    Write-Host "Hook'as:    $hook"
+    Write-Host "Paketas:    $pack"
+    Write-Host "Argumentai: $($args_ -join ' ')"
     return
 }
 
@@ -120,5 +120,5 @@ if (Test-Path -LiteralPath $err) {
     Get-Content -LiteralPath $err | Add-Content -LiteralPath $log
     Remove-Item -LiteralPath $err
 }
-Write-Host "exit $($p.ExitCode)"
+Write-Host "Baigta, kodas $($p.ExitCode)"
 exit $p.ExitCode
