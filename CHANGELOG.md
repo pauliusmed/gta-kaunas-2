@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.3.0 — 2026-12-08
+
+- Launcheris atpažįsta ne tik `larp.exe`, bet ir `darner.exe`, `victory.exe`, `revictory.exe`; pasirenkamas procesas, naudojantis daugiausiai atminties.
+- LARP — testuota; Darner / ReVictory / VIctory — netestuota, bet turėtų veikti su tuo pačiu GTA VI build'u. Hook'as netinkamą build'ą atmeta (`hook_error`).
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.9 — 2026-12-08
 
 - Jei žaidimas nepaleistas, programa iš karto rodo „Žaidimas nepaleistas“ ir prašo pirmiau paleisti GTA VI; nebelaukia 5 min.

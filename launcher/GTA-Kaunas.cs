@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.9.0")]
-[assembly: AssemblyFileVersion("0.2.9.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyFileVersion("0.3.0.0")]
 
 namespace GtaKaunas
 {
@@ -235,7 +235,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.2.9 · GPL-3.0 · neoficialus";
+            version.Text = "v0.3.0 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -299,11 +299,11 @@ namespace GtaKaunas
             {
                 if (!File.Exists(_dll)) throw new FileNotFoundException("Trūksta failo: " + _dll);
 
-                Process game = FindLarp();
+                Process game = FindGame();
                 if (game == null)
                 {
                     Log("game not running");
-                    SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Pirma paleiskite GTA VI, palaukite meniu, tada spauskite „Bandyti dar kartą“.");
+                    SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Paleiskite GTA VI per LARP, Darner, ReVictory arba VIctory, tada spauskite „Bandyti dar kartą“.");
                     _warning.Text = "Pirma žaidimas, tada GTA KAUNAS 2.";
                     _warning.ForeColor = Color.FromArgb(255, 209, 102);
                     return;
@@ -313,8 +313,8 @@ namespace GtaKaunas
                 _retry.Enabled = true;
                 string gamePath = "";
                 try { gamePath = game.MainModule.FileName; } catch { }
-                Log("found larp pid=" + game.Id + " path=" + gamePath);
-                SetStatus("Radau žaidimą", Color.FromArgb(124, 240, 176), "larp.exe PID " + game.Id + ". Ruošiuosi įkelti " + (_camera ? "kamerą." : "vertimą."));
+                Log("found " + game.ProcessName + " pid=" + game.Id + " path=" + gamePath);
+                SetStatus("Radau žaidimą", Color.FromArgb(124, 240, 176), game.ProcessName + " PID " + game.Id + ". Ruošiuosi įkelti " + (_camera ? "kamerą." : "vertimą."));
 
                 // Palaukiame, kol žaidimas sukraus atvaizdą (didelė atmintis) arba sukurs langą.
                 for (int i = 0; i < 180; i++)
@@ -468,31 +468,33 @@ namespace GtaKaunas
             return false;
         }
 
-        private Process FindLarp()
+        private Process FindGame()
         {
-            Process[] all = Process.GetProcessesByName("larp");
+            string[] names = { "larp", "darner", "victory", "revictory" };
             Process best = null;
-            Process fallback = null;
-            foreach (Process p in all)
+            long bestMemory = -1;
+            foreach (string name in names)
             {
-                try
-                {
-                    string path = p.MainModule.FileName;
-                    if (path != null && path.EndsWith(@"\bin\larp.exe", StringComparison.OrdinalIgnoreCase))
-                    {
-                        if (best == null || p.StartTime > best.StartTime) best = p;
-                    }
-                }
-                catch
+                Process[] all;
+                try { all = Process.GetProcessesByName(name); } catch { continue; }
+                foreach (Process p in all)
                 {
                     try
                     {
-                        if (fallback == null || p.StartTime > fallback.StartTime) fallback = p;
+                        if (p.Id == Process.GetCurrentProcess().Id) continue;
+                        long memory = 0;
+                        try { memory = p.WorkingSet64; } catch { }
+                        if (best == null || memory > bestMemory)
+                        {
+                            best = p;
+                            bestMemory = memory;
+                        }
                     }
                     catch { }
                 }
             }
-            return best ?? fallback;
+            if (best != null) Log("candidate " + best.ProcessName + " pid=" + best.Id + " memory=" + bestMemory);
+            return best;
         }
 
         private int RunInject(int pid, out string output)

@@ -39,13 +39,14 @@
 
 ## Būsena
 
-0.2.9 — **beta, skirta tik LARP**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Jei žaidimas nepaleistas, programa iš karto praneša „Žaidimas nepaleistas“ ir prašo pirmiau paleisti GTA VI; ji nelaukia 5 min. Paleidus žaidimą, laukiama, kol bus sukrautas atvaizdas, įkeliama ir patikrinama `arabic_report.json`. Po sėkmės langas pats užsidaro po 5 s. Kameros modas turi atskirą anglišką `first-person-vi.exe`. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. Hook'as testuotas su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai); paleidiklio sąsaja ir įkėlimas — su testiniu `larp.exe` taikiniu.
+0.3.0 — **beta**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Paleidiklis atpažįsta **LARP, Darner, ReVictory ir VIctory** procesus (pasirenka tą, kuris naudoja daugiausiai atminties); LARP — testuota, kiti — netestuoti. Jei žaidimas nepaleistas, programa iš karto praneša „Žaidimas nepaleistas“ ir prašo pirmiau paleisti GTA VI. Jei žaidimas veikia, bet dar kraunasi, laukiama iki 2 min. Po sėkmės langas pats užsidaro po 5 s. Kameros modas turi atskirą anglišką `first-person-vi.exe`. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą ir patikrina žaidimo build'ą.
 
 ## Reikalavimai
 
 - Teisėtai turima GTA VI Xbox Series X|S kopija. Palaikomą žaidimo rinkinį hook'as patikrina paleidimo metu; netinkamą rinkinį atmeta (`hook_error`) ir žaidimo nekeičia.
 - Windows 10/11 x64.
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** (testuota su v1.2.4 ir v1.2.6-rc.1).
+- Darner, ReVictory, VIctory — launcheris atpažįsta jų procesus, bet šiame leidime su jais netestuota. Hook'as veikia tik su tuo pačiu palaikomu GTA VI build'u; netinkamą build'ą atmes (`hook_error`).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
 - LARP modifikacijų įkėlėjas **nereikalingas** — hook'ą įkelia `GTA KAUNAS 2.exe` arba `Play-LT` tiesiai į `larp.exe`.
 
