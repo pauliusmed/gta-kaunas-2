@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-08
+
+- Naujas `GTA-Kaunas.cmd` / `GTA-Kaunas.ps1`: ASCII logotipas, lietuviškos instrukcijos, laukimo / įkėlimo / sėkmės būsenos, aiškus „galite uždaryti langą“.
+- `Attach-LT.cmd` paliktas kaip alias; `Play-LT` — alternatyva.
+- Hook, pack ir `lt-attach` nepakito nuo 0.1.3.
+
 ## 0.1.3 — 2026-12-08
 
 - `Attach-LT.cmd` / `tools/lt-attach`: `lt_hook.dll` įkeliamas į **jau veikiantį** `larp.exe`; nereikia injector'iaus komandos ar LARP `mods` katalogo.

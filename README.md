@@ -16,7 +16,8 @@
 
 - `lt_hook.dll` — runtime hook, keičiantis žaidimo tekstus į lietuvių kalbą.
 - `packs/lt_ui.bin` — 556 494 įrašų vertimo pack'as (hash → LT tekstas).
-- **`Attach-LT.cmd`** — rekomenduojamas kelias: paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų.
+- **`GTA-Kaunas.cmd`** — pagrindinis kelias: paleidus žaidimą, įkelia `lt_hook.dll` į veikiantį `larp.exe`; nereikia rankinių veiksmų.
+- `Attach-LT.cmd` — senas vardas, dabar tik nukreipia į `GTA-Kaunas.cmd`.
 - `tools/lt-attach/` — GPL-3.0 portatyvus attach įrankis (source + binary).
 - `Play-LT.cmd` — alternatyvus paleidiklis, kuris per `tools/lt-inject/lt-inject.exe` įkelia `lt_hook.dll` paleidžiant LARP.
 - `tools/lt-inject/` — GPL-3.0 portatyvus injector'ius (source + binary).
@@ -36,7 +37,7 @@
 
 ## Būsena
 
-0.1.3 — **beta, LARP-only**. `Attach-LT.cmd` įkelia `lt_hook.dll` į jau veikiantį `larp.exe`; hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. `Play-LT.cmd` / `Play-LT-inject.ps1` lieka kaip alternatyva paleidžiant per injector'ų. Išbandyta su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai; attach kelias — stock paleidimas + `Attach-LT`). Kiti runner'iai (Darner, ReVictory) — planuojami, netestuoti.
+0.1.4 — **beta, LARP-only**. `GTA-Kaunas.cmd` yra pagrindinis kelias: gražus langas su instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll`. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą. `Attach-LT.cmd` lieka kaip senas alias, `Play-LT.cmd` — alternatyva paleidžiant per injector'ų. Išbandyta su LARP v1.2.4 ir v1.2.6-rc.1 (3 hook'ai).
 
 ## Reikalavimai
 
@@ -44,17 +45,17 @@
 - Windows 10/11 x64.
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** (testuota su v1.2.4 ir v1.2.6-rc.1).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
-- LARP `mods` loader'is **nereikalingas** — hook'ą įkelia `Attach-LT` arba `Play-LT` tiesiai į `larp.exe`.
+- LARP `mods` loader'is **nereikalingas** - hook'ą įkelia `GTA-Kaunas` arba `Play-LT` tiesiai į `larp.exe`.
 
 ## Paleidus žaidimą (rekomenduojama)
 
 1. Išpakuok šį paketą kur nors, kur jo neperrašys LARP atnaujinimas.
 2. Paleisk žaidimą **kaip įprastai** — `series-x.cmd`, AmericasLauncher, bet kuris paleidiklis.
-3. Palauk, kol `larp.exe` veikia (jei ką tik paleidai, `Attach-LT` palauks iki 12 s, kol praeis ankstyvas starto patikrinimas).
-4. Dukart spausk **`Attach-LT.cmd`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
+3. Palauk, kol `larp.exe` veikia (jei ką tik paleidai, `GTA-Kaunas` palauks iki 12 s, kol praeis ankstyvas starto patikrinimas).
+4. Dukart spausk **`GTA-Kaunas.cmd`**. Jis suras `larp.exe`, įkels `mods\lt_hook.dll` ir parodys rezultatą.
 5. Atidaryk meniu ar telefoną **iš naujo** — jau atvaizduotas tekstas gali likti angliškas.
 
-Nereikia kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injector'iaus ranka. `Attach-LT` naudoja `tools\lt-attach\lt-attach.exe` ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, scriptas pasakys „paleisk žaidimą pirmiausia“.
+Nereikia kopijuoti DLL į LARP `mods`, nustatinėti `VICTORY_ARABIC_PACK` ar paleisti injector'iaus ranka. `GTA-Kaunas` naudoja `tools\lt-attach\lt-attach.exe` ir palieka žaidimo failus nepakeistus. Jei `larp.exe` neveikia, scriptas palauks iki 3 min. ir parodys, ką daryti.
 
 ## Paleidimas per Play-LT (alternatyva)
 
