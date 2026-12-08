@@ -3,6 +3,7 @@ data/
 *.tsv
 *.rpf
 *.exe
+!GTA-Kaunas.exe
 !tools/lt-inject/lt-inject.exe
 !tools/lt-attach/lt-attach.exe
 *.pdb
