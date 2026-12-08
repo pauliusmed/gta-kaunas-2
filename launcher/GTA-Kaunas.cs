@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyFileVersion("0.3.1.0")]
 
 namespace GtaKaunas
 {
@@ -61,6 +61,8 @@ namespace GtaKaunas
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
+            TopMost = true;
+            ShowInTaskbar = true;
             BackColor = Color.FromArgb(14, 23, 32);
             ForeColor = Color.FromArgb(232, 241, 242);
             Font = new Font("Segoe UI", 9F);
@@ -235,7 +237,7 @@ namespace GtaKaunas
             buttons.Controls.Add(discord, 1, 0);
 
             Label version = new Label();
-            version.Text = "v0.3.0 · GPL-3.0 · neoficialus";
+            version.Text = "v0.3.1 · GPL-3.0 · neoficialus";
             version.Font = new Font("Segoe UI", 8F);
             version.ForeColor = Color.FromArgb(111, 135, 151);
             version.AutoSize = true;
@@ -266,10 +268,14 @@ namespace GtaKaunas
             };
 
             Shown += MainFormShown;
+            KeyPreview = true;
+            KeyDown += delegate(object s, KeyEventArgs e) { if (e.KeyCode == Keys.Escape) Close(); };
         }
 
         private async void MainFormShown(object sender, EventArgs e)
         {
+            Activate();
+            BringToFront();
             await StartFlow();
         }
 
@@ -290,23 +296,30 @@ namespace GtaKaunas
             Log("start; exe=" + Application.ExecutablePath);
             _cancel = new CancellationTokenSource();
             CancellationToken token = _cancel.Token;
-            _retry.Text = "Bandyti dar kartą";
+            _retry.Text = "Atšaukti laukimą";
+            _retry.Enabled = true;
             _errorBox.Visible = false;
             _errorBox.Text = "";
             _progress.Visible = true;
-            SetStatus("Tikrinu žaidimą...", Color.FromArgb(255, 200, 87), "Pirma paleiskite GTA VI, palaukite meniu, tada paleiskite šią programą.");
+            SetStatus("Ieškau žaidimo...", Color.FromArgb(255, 200, 87), "Paleiskite GTA VI. Programa pati patikrins kas 30 s.");
             try
             {
                 if (!File.Exists(_dll)) throw new FileNotFoundException("Trūksta failo: " + _dll);
 
-                Process game = FindGame();
-                if (game == null)
+                Process game = null;
+                while (game == null)
                 {
-                    Log("game not running");
-                    SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 138, 128), "Paleiskite GTA VI per LARP, Darner, ReVictory arba VIctory, tada spauskite „Bandyti dar kartą“.");
-                    _warning.Text = "Pirma žaidimas, tada GTA KAUNAS 2.";
-                    _warning.ForeColor = Color.FromArgb(255, 209, 102);
-                    return;
+                    token.ThrowIfCancellationRequested();
+                    SetStatus("Ieškau žaidimo...", Color.FromArgb(255, 200, 87), "Paleiskite GTA VI. Programa pati patikrins kas 30 s.");
+                    game = await Task.Run(() => FindGame());
+                    if (game != null) break;
+                    for (int left = 30; left > 0; left--)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        SetStatus("Žaidimas nepaleistas", Color.FromArgb(255, 200, 87),
+                            "Paleiskite GTA VI. Bandysiu dar kartą po " + left + " s. Jei norite nustoti laukti, spauskite „Atšaukti laukimą“.");
+                        await Task.Delay(1000, token);
+                    }
                 }
 
                 _retry.Text = "Atšaukti laukimą";

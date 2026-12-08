@@ -39,7 +39,7 @@
 
 ## Būsena
 
-0.3.0 — **beta**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis, pats suranda žaidimą ir įkelia `lt_hook.dll` (injektorius įdėtas į patį exe). Paleidiklis atpažįsta **LARP, Darner, ReVictory ir VIctory** procesus (pasirenka tą, kuris naudoja daugiausiai atminties); LARP — testuota, kiti — netestuoti. Jei žaidimas nepaleistas, programa iš karto praneša „Žaidimas nepaleistas“ ir prašo pirmiau paleisti GTA VI. Jei žaidimas veikia, bet dar kraunasi, laukiama iki 2 min. Po sėkmės langas pats užsidaro po 5 s. Kameros modas turi atskirą anglišką `first-person-vi.exe`. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą ir patikrina žaidimo build'ą.
+0.3.1 — **beta**. `GTA KAUNAS 2.exe` yra pagrindinis kelias: portatyvus grafinis paleidiklis su logotipu, būsena ir instrukcijomis. Jei žaidimas nepaleistas, jis rodo „Žaidimas nepaleistas“ ir **kas 30 s patikrina iš naujo**; žaidimui pasirodžius įkelia `lt_hook.dll` automatiškai. Langas visada viršuje, kad būtų matomas net per pilno ekrano žaidimą; uždaryti galima X, mygtuku „Uždaryti“ arba Esc. Paleidiklis atpažįsta **LARP, Darner, ReVictory ir VIctory** procesus; LARP — testuota, kiti — netestuoti. Po sėkmės langas pats užsidaro po 5 s. Kameros modas turi atskirą anglišką `first-person-vi.exe`. Nereikia diegimo programos, `lt-attach.exe` ar konsolės. `GTA-Kaunas.cmd` lieka kaip atsarginis kelias. Hook'as pats suranda `packs/lt_ui.bin` pagal DLL vietą ir patikrina žaidimo build'ą.
 
 ## Reikalavimai
 

@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.3.1 — 2026-12-08
+
+- Jei žaidimas nepaleistas, programa rodo „Žaidimas nepaleistas“ ir kas 30 s patikrina iš naujo; žaidimui pasirodžius įkelia automatiškai.
+- Langas visada viršuje (`TopMost`), kad būtų matomas net per pilno ekrano žaidimą; uždarymas X, „Uždaryti“ arba Esc.
+- `FindGame` vykdomas fone, kad sąsaja neužšaltų.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.3.0 — 2026-12-08
 
 - Launcheris atpažįsta ne tik `larp.exe`, bet ir `darner.exe`, `victory.exe`, `revictory.exe`; pasirenkamas procesas, naudojantis daugiausiai atminties.
