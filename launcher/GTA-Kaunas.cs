@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("GTA KAUNAS 2")]
 [assembly: AssemblyCompany("GTA KAUNAS 2 community")]
 [assembly: AssemblyCopyright("GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.2.1.0")]
-[assembly: AssemblyFileVersion("0.2.1.0")]
+[assembly: AssemblyVersion("0.2.4.0")]
+[assembly: AssemblyFileVersion("0.2.4.0")]
 
 namespace GtaKaunas
 {
@@ -50,7 +50,8 @@ namespace GtaKaunas
             _dll = _camera ? Path.Combine(_root, "lt_fp.dll") : Path.Combine(_root, @"mods\lt_hook.dll");
 
             Text = _camera ? "GTA KAUNAS 2 - KAMERA" : "GTA KAUNAS 2";
-            ClientSize = new Size(660, 500);
+            ClientSize = new Size(680, 560);
+            MinimumSize = new Size(700, 620);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -61,70 +62,116 @@ namespace GtaKaunas
 
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
+            TableLayoutPanel root = new TableLayoutPanel();
+            root.Dock = DockStyle.Fill;
+            root.ColumnCount = 1;
+            root.RowCount = 3;
+            root.BackColor = BackColor;
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            Controls.Add(root);
+
             Panel header = new Panel();
-            header.SetBounds(0, 0, 660, 132);
+            header.Dock = DockStyle.Fill;
+            header.AutoSize = true;
+            header.Margin = new Padding(0);
             header.BackColor = _camera ? Color.FromArgb(16, 32, 48) : Color.FromArgb(16, 48, 35);
-            Controls.Add(header);
+            root.Controls.Add(header, 0, 0);
+
+            TableLayoutPanel headerLayout = new TableLayoutPanel();
+            headerLayout.Dock = DockStyle.Fill;
+            headerLayout.AutoSize = true;
+            headerLayout.ColumnCount = 1;
+            headerLayout.RowCount = 3;
+            headerLayout.Padding = new Padding(30, 18, 30, 14);
+            headerLayout.BackColor = Color.Transparent;
+            headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            for (int i = 0; i < 3; i++) headerLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            header.Controls.Add(headerLayout);
 
             Label title = new Label();
             title.Text = "GTA KAUNAS 2";
             title.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
             title.ForeColor = _camera ? Color.FromArgb(124, 192, 240) : Color.FromArgb(124, 240, 176);
-            title.SetBounds(30, 22, 600, 52);
-            header.Controls.Add(title);
+            title.AutoSize = true;
+            title.Margin = new Padding(0);
+            headerLayout.Controls.Add(title, 0, 0);
 
             Label subtitle = new Label();
             subtitle.Text = _camera ? "PIRMO ASMENS KAMERA · NEOFICIALUS MODAS" : "LIETUVIŲ KALBA · NEOFICIALUS VERTIMAS";
             subtitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             subtitle.ForeColor = _camera ? Color.FromArgb(219, 233, 247) : Color.FromArgb(217, 247, 229);
-            subtitle.SetBounds(32, 76, 600, 24);
-            header.Controls.Add(subtitle);
+            subtitle.AutoSize = true;
+            subtitle.Margin = new Padding(2, 4, 0, 0);
+            headerLayout.Controls.Add(subtitle, 0, 1);
 
             Label small = new Label();
             small.Text = _camera ? "Paleiskite žaidimą, o šis langas įkels kamerą." : "Paleiskite žaidimą, o šis langas įkels vertimą.";
             small.Font = new Font("Segoe UI", 9F);
             small.ForeColor = _camera ? Color.FromArgb(159, 180, 199) : Color.FromArgb(159, 199, 178);
-            small.SetBounds(32, 100, 600, 22);
-            header.Controls.Add(small);
+            small.AutoSize = true;
+            small.Margin = new Padding(2, 2, 0, 0);
+            headerLayout.Controls.Add(small, 0, 2);
 
             Panel card = new Panel();
-            card.SetBounds(24, 152, 612, 284);
+            card.Dock = DockStyle.Fill;
+            card.Margin = new Padding(24, 16, 24, 8);
             card.BackColor = Color.FromArgb(21, 35, 46);
-            Controls.Add(card);
+            root.Controls.Add(card, 0, 1);
+
+            TableLayoutPanel cardLayout = new TableLayoutPanel();
+            cardLayout.Dock = DockStyle.Fill;
+            cardLayout.AutoSize = true;
+            cardLayout.ColumnCount = 1;
+            cardLayout.RowCount = 6;
+            cardLayout.Padding = new Padding(24, 18, 24, 18);
+            cardLayout.BackColor = Color.Transparent;
+            cardLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            for (int i = 0; i < 6; i++) cardLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            card.Controls.Add(cardLayout);
 
             _status = new Label();
             _status.Text = "Laukiu žaidimo...";
             _status.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             _status.ForeColor = Color.FromArgb(255, 200, 87);
-            _status.SetBounds(24, 18, 560, 30);
-            card.Controls.Add(_status);
+            _status.AutoSize = true;
+            _status.Margin = new Padding(0);
+            cardLayout.Controls.Add(_status, 0, 0);
 
             _detail = new Label();
             _detail.Text = "Įsitikinkite, kad GTA VI paleistas ir veikia.";
             _detail.Font = new Font("Segoe UI", 9.5F);
             _detail.ForeColor = Color.FromArgb(201, 214, 223);
-            _detail.SetBounds(24, 52, 560, 38);
-            card.Controls.Add(_detail);
+            _detail.AutoSize = true;
+            _detail.Margin = new Padding(0, 6, 0, 0);
+            cardLayout.Controls.Add(_detail, 0, 1);
 
             _progress = new ProgressBar();
-            _progress.SetBounds(24, 94, 560, 8);
+            _progress.Dock = DockStyle.Fill;
+            _progress.MaximumSize = new Size(0, 12);
+            _progress.MinimumSize = new Size(0, 12);
+            _progress.Margin = new Padding(0, 10, 0, 10);
             _progress.Style = ProgressBarStyle.Marquee;
             _progress.MarqueeAnimationSpeed = 30;
-            card.Controls.Add(_progress);
+            cardLayout.Controls.Add(_progress, 0, 2);
 
             Label instructions = new Label();
             instructions.Text = "1. Paleiskite GTA VI kaip įprastai.\r\n2. Palaukite, kol pasirodys žaidimo meniu.\r\n3. Šis langas pats ras žaidimą ir įkels " + (_camera ? "kamerą." : "vertimą.");
             instructions.Font = new Font("Segoe UI", 9.5F);
             instructions.ForeColor = Color.FromArgb(201, 214, 223);
-            instructions.SetBounds(24, 122, 560, 66);
-            card.Controls.Add(instructions);
+            instructions.AutoSize = true;
+            instructions.Margin = new Padding(0, 2, 0, 0);
+            cardLayout.Controls.Add(instructions, 0, 3);
 
             _warning = new Label();
             _warning.Text = "SVARBU: neuždarykite lango, kol nepamatysite SĖKMĖ.";
             _warning.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             _warning.ForeColor = Color.FromArgb(255, 209, 102);
-            _warning.SetBounds(24, 196, 560, 24);
-            card.Controls.Add(_warning);
+            _warning.AutoSize = true;
+            _warning.Margin = new Padding(0, 10, 0, 0);
+            cardLayout.Controls.Add(_warning, 0, 4);
 
             _errorBox = new TextBox();
             _errorBox.Multiline = true;
@@ -134,49 +181,83 @@ namespace GtaKaunas
             _errorBox.BackColor = Color.FromArgb(12, 20, 28);
             _errorBox.ForeColor = Color.FromArgb(255, 138, 128);
             _errorBox.Font = new Font("Consolas", 8.5F);
-            _errorBox.SetBounds(24, 226, 560, 46);
+            _errorBox.Dock = DockStyle.Fill;
+            _errorBox.MinimumSize = new Size(0, 60);
+            _errorBox.Margin = new Padding(0, 10, 0, 0);
             _errorBox.Visible = false;
-            card.Controls.Add(_errorBox);
+            cardLayout.Controls.Add(_errorBox, 0, 5);
+
+            TableLayoutPanel buttons = new TableLayoutPanel();
+            buttons.Dock = DockStyle.Fill;
+            buttons.AutoSize = true;
+            buttons.ColumnCount = 5;
+            buttons.RowCount = 1;
+            buttons.Padding = new Padding(24, 6, 24, 14);
+            buttons.BackColor = BackColor;
+            buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            buttons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            buttons.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.Controls.Add(buttons, 0, 2);
 
             _retry = new Button();
             _retry.Text = "Bandyti dar kartą";
             _retry.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            _retry.SetBounds(24, 452, 160, 34);
+            _retry.AutoSize = true;
+            _retry.MinimumSize = new Size(150, 34);
+            _retry.Margin = new Padding(0, 0, 8, 0);
             _retry.FlatStyle = FlatStyle.Flat;
             _retry.FlatAppearance.BorderSize = 0;
             _retry.BackColor = Color.FromArgb(31, 111, 74);
             _retry.ForeColor = Color.White;
             _retry.Click += RetryClick;
-            Controls.Add(_retry);
+            buttons.Controls.Add(_retry, 0, 0);
 
             Button discord = new Button();
             discord.Text = "Discord";
             discord.Font = new Font("Segoe UI", 9F);
-            discord.SetBounds(196, 452, 110, 34);
+            discord.AutoSize = true;
+            discord.MinimumSize = new Size(110, 34);
+            discord.Margin = new Padding(0);
             discord.FlatStyle = FlatStyle.Flat;
             discord.FlatAppearance.BorderColor = Color.FromArgb(58, 79, 96);
             discord.BackColor = Color.FromArgb(42, 59, 74);
             discord.ForeColor = Color.FromArgb(232, 241, 242);
             discord.Click += delegate { OpenUrl("https://discord.com/invite/VhahX7hMwZ"); };
-            Controls.Add(discord);
+            buttons.Controls.Add(discord, 1, 0);
+
+            Label version = new Label();
+            version.Text = "v0.2.4 · GPL-3.0 · neoficialus";
+            version.Font = new Font("Segoe UI", 8F);
+            version.ForeColor = Color.FromArgb(111, 135, 151);
+            version.AutoSize = true;
+            version.Anchor = AnchorStyles.Left;
+            version.Margin = new Padding(0, 0, 16, 0);
+            buttons.Controls.Add(version, 3, 0);
 
             Button close = new Button();
             close.Text = "Uždaryti";
             close.Font = new Font("Segoe UI", 9F);
-            close.SetBounds(524, 452, 112, 34);
+            close.AutoSize = true;
+            close.MinimumSize = new Size(110, 34);
+            close.Margin = new Padding(0);
             close.FlatStyle = FlatStyle.Flat;
             close.FlatAppearance.BorderColor = Color.FromArgb(58, 79, 96);
             close.BackColor = Color.FromArgb(42, 59, 74);
             close.ForeColor = Color.FromArgb(232, 241, 242);
             close.Click += delegate { Close(); };
-            Controls.Add(close);
+            buttons.Controls.Add(close, 4, 0);
 
-            Label version = new Label();
-            version.Text = "v0.2.1 · GPL-3.0 · neoficialus";
-            version.Font = new Font("Segoe UI", 8F);
-            version.ForeColor = Color.FromArgb(111, 135, 151);
-            version.SetBounds(320, 462, 190, 20);
-            Controls.Add(version);
+            cardLayout.SizeChanged += delegate
+            {
+                int width = Math.Max(200, cardLayout.ClientSize.Width - cardLayout.Padding.Horizontal);
+                _status.MaximumSize = new Size(width, 0);
+                _detail.MaximumSize = new Size(width, 0);
+                instructions.MaximumSize = new Size(width, 0);
+                _warning.MaximumSize = new Size(width, 0);
+            };
 
             Shown += MainFormShown;
         }
@@ -259,10 +340,18 @@ namespace GtaKaunas
         private async Task<Process> WaitForGame(TimeSpan timeout)
         {
             DateTime deadline = DateTime.UtcNow + timeout;
+            DateTime nextNotice = DateTime.UtcNow.AddSeconds(10);
             while (DateTime.UtcNow < deadline)
             {
                 Process found = FindLarp();
                 if (found != null) return found;
+                if (DateTime.UtcNow >= nextNotice)
+                {
+                    int left = Math.Max(0, (int)(deadline - DateTime.UtcNow).TotalSeconds);
+                    SetStatus("Laukiu žaidimo...", Color.FromArgb(255, 200, 87),
+                        "GTA VI dar nepaleistas. Laukdamas dar " + left + " s. Jei žaidimas jau veikia, patikrinkite, ar jis ne kraunasi.");
+                    nextNotice = DateTime.UtcNow.AddSeconds(10);
+                }
                 await Task.Delay(500);
             }
             return null;
@@ -272,6 +361,7 @@ namespace GtaKaunas
         {
             Process[] all = Process.GetProcessesByName("larp");
             Process best = null;
+            Process fallback = null;
             foreach (Process p in all)
             {
                 try
@@ -282,9 +372,16 @@ namespace GtaKaunas
                         if (best == null || p.StartTime > best.StartTime) best = p;
                     }
                 }
-                catch { }
+                catch
+                {
+                    try
+                    {
+                        if (fallback == null || p.StartTime > fallback.StartTime) fallback = p;
+                    }
+                    catch { }
+                }
             }
-            return best;
+            return best ?? fallback;
         }
 
         private int RunInject(int pid, out string output)

@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.2.4 — 2026-12-08
+
+- Sutvarkyta paleidiklio sąsaja: vietoje fiksuotų koordinačių naudojami išdėstymo konteineriai (`TableLayoutPanel`) ir automatiškai besikeičiantys dydžiai, todėl esant didesniam ekrano masteliui tekstai nebekerpami.
+- Didesnis langas (680×560); laukiant žaidimo kas 10 s rodomas likęs laikas, kad langas neatrodytų „užstrigęs“.
+- Jei `larp.exe` sąrašo nepavyksta perskaityti, paleidiklis vis tiek bando proceso pavadinimo atitikmenį.
+- `lt_hook.dll`, vertimo paketas ir `lt_fp.dll` nepakito.
+
 ## 0.2.3 — 2026-12-08
 
 - Dokumentacija, pakeitimų žurnalas ir leidimų aprašai suvienodinti lietuvių kalba — projektas skirtas lietuvių auditorijai.
