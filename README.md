@@ -19,7 +19,7 @@
 - **`GTA KAUNAS 2.cmd`** — pagrindinis kelias: įdiegia `lt_hook.dll` ir `lt_ui.bin` į LARP `mods` / `packs`, nustato `LT_HOOK_DELAY_MS=12000` ir paleidžia žaidimą. Modą įkelia pats LARP mods loader'is, todėl nereikia injektoriaus exe.
 - `mods/lt_hook.dll` — vertimo hook'as, kurį įkelia LARP.
 - `packs/lt_ui.bin` — vertimo paketas; hook'as jį suranda pagal DLL vietą.
-- `GTA-Kaunas.cmd` / `Play-LT.cmd` — seni injektoriaus keliai; palikti tik istorinis atsarginis variantas.
+- `tools/legacy/` — seni injektoriaus keliai (`GTA KAUNAS 2.exe`, `GTA-Kaunas.cmd`, `Play-LT.cmd`); palikti tik kaip atsarginis variantas.
 - `hook/` — GPL-3.0 hook'o šaltinis.
 - **Jokių žaidimo failų** (RPF, exe, tekstūrų, garso) repozitorijoje nėra.
 
@@ -45,7 +45,7 @@
 - LARP (LarpCity / CNF) **v1.2.3–v1.2.6-rc.1 Windows NVIDIA** (testuota su v1.2.4 ir v1.2.6-rc.1).
 - Darner, ReVictory, VIctory — launcheris atpažįsta jų procesus, bet šiame leidime su jais netestuota. Hook'as veikia tik su tuo pačiu palaikomu GTA VI build'u; netinkamą build'ą atmes (`hook_error`).
 - 64 GB RAM rekomenduojama; žaidimas naudoja ~10–15 GB.
-- LARP modifikacijų įkėlėjas **nereikalingas** — hook'ą įkelia `GTA KAUNAS 2.exe` arba `Play-LT` tiesiai į `larp.exe`.
+- Pagrindinis ir vienintelis rekomenduojamas paleidimo būdas — **`GTA KAUNAS 2.cmd`** (per LARP `mods\` loaderį).
 
 ## Paleidimas (rekomenduojama)
 
