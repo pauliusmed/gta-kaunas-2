@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.3 — 2026-12-09
+
+- Atnaujintas vertimo paketas (`packs/lt_ui.bin`): 28 763 552 B, 556 540 įrašai, SHA-256 `344CDC95…`; `verify_pack.py` → `problems=0`.
+- Šaltinis — `gta6-lt` workflow artefaktas (šaka `lt/automobiliu-terminija-2026-12-09`); ankstesnis v7 pakeistas.
+- `lt_hook.dll`, `first-person-vi`, batch nepakito.
+
 ## 0.4.2 — 2026-12-09
 
 - Į README įdėtas naujas GTA KAUNAS 2 banneris (`assets/banner.png`).
