@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.2 — 2026-12-09
+
+- Į README įdėtas naujas GTA KAUNAS 2 banneris (`assets/banner.png`).
+- Modo failai (`lt_hook.dll`, `lt_ui.bin`) ir batch nepakito.
+
 ## 0.4.1 — 2026-12-08
 
 - Trumpa pauzė prieš paleidimą pakeista iš `timeout` į `ping -n 3`, kad batch veiktų ne tik dukart spustelėjus, bet ir iš kitų scenarijų (kur `timeout` atmeta nukreipimą).

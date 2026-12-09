@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="GTA Kaunas 2 — neoficialus lietuvių kalbos vertimas" width="720">
+  <img src="assets/banner.png" alt="GTA KAUNAS 2 — lietuvių kalbos vertimas" width="720">
 </p>
 
 <p align="center">
