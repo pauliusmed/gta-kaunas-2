@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.9 — 2026-12-10
+
+- Paleidiklio banner'is Miami stiliumi: neoninis cyan/magenta rėmelis ir didelės „VI“ raidės iš blokų, su lietuviškais akcentais.
+- Vertimo eilutės ir `lt_hook.dll` nepakito.
+
 ## 0.4.8 — 2026-12-10
 
 - Paleidiklio langas papuoštas: rėmelis su simboliais ir mėlyna spalva atidarant.

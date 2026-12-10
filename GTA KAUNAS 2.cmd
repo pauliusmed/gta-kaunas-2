@@ -3,14 +3,21 @@ chcp 65001 >nul
 setlocal
 title GTA KAUNAS 2
 
+for /F %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
 color 0B
 echo.
-echo   ╔════════════════════════════════════════╗
-echo   ║      ◆ G T A   K A U N A S   2 ◆       ║
-echo   ║          LIETUVIŠKAS VERTIMAS          ║
-echo   ║         ◆ ─────── ◆ ─────── ◆          ║
-echo   ╚════════════════════════════════════════╝
+echo %ESC%[96m   ╔════════════════════════════════════════╗%ESC%[0m
+echo %ESC%[1;95m   ║      ◆ G T A   K A U N A S   2 ◆       ║%ESC%[0m
+echo %ESC%[96m   ║          LIETUVIŠKAS VERTIMAS          ║%ESC%[0m
+echo %ESC%[96m   ║         ◆ ─────── ◆ ─────── ◆          ║%ESC%[0m
+echo %ESC%[96m   ╚════════════════════════════════════════╝%ESC%[0m
+echo %ESC%[1;95m       ████            ████  ████████████%ESC%[0m
+echo %ESC%[1;95m       ████            ████      ████%ESC%[0m
+echo %ESC%[1;95m       ████            ████      ████%ESC%[0m
+echo %ESC%[1;95m           ████    ████          ████%ESC%[0m
+echo %ESC%[1;95m               ████          ████████████%ESC%[0m
 color
+echo %ESC%[0m
 echo.
 
 set "PKG=%~dp0"
