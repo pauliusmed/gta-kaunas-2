@@ -34,6 +34,12 @@ if not exist "%PKG%\packs\lt_ui.bin" (
     exit /b 1
 )
 
+if exist "%PKG%Atnaujinti.ps1" (
+    echo   Tikrinu, ar yra naujesnis vertimas...
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%PKG%Atnaujinti.ps1"
+    echo.
+)
+
 if not exist "%LARP%\mods" mkdir "%LARP%\mods"
 if not exist "%LARP%\packs" mkdir "%LARP%\packs"
 

@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.1`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.5`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -21,13 +21,14 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.1`), skirtas Xb
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
-3. Batch pats paleidžia žaidimą per `series-x.cmd`; po pirmo įdiegimo žaidimą galite paleisti ir įprastai.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
+3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
 4. Žaidime atidarykite meniu arba telefoną iš naujo — tekstai bus lietuviški.
 
 ## Struktūra
 
-- `GTA KAUNAS 2.cmd` — pagrindinis diegiklis ir paleidėjas.
+- `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į LARP.
+- `Atnaujinti.ps1` (vidinis) — naujinimo tikrinimas iš GitHub leidimų; paleidžiamas automatiškai iš `.cmd`.
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
-- `packs/lt_ui.bin` — lietuviškų tekstų paketas (556 494 įrašai).
+- `packs/lt_ui.bin` — lietuviškų tekstų paketas (556 562 įrašai).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).

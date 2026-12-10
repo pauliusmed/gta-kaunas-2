@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.5 — 2026-12-10
+
+- Paleidiklis dabar pats patikrina, ar nėra naujesnio vertimo: paleidus `GTA KAUNAS 2.cmd`, jis palygina vertimo failą su naujausiu leidimu ir, jei reikia, atsisiunčia bei įdiegia naują vertimą (senas failas išsaugomas kaip atsarginė kopija).
+- Be interneto viskas veikia kaip anksčiau — įdiegiamas esamas vertimas.
+- Vertimo tekstai, `lt_hook.dll` ir banneris nepakito (tas pats paketas kaip v0.4.4).
+
 ## 0.4.4 — 2026-12-10
 
 - Atnaujinti **430** vartotojo sąsajos tekstų (408 pataisyti, 22 nauji). Pašalintų tekstų nėra.
