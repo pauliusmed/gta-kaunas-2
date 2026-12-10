@@ -16,7 +16,7 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xb
 
 GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 571 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
-Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
+Pavadinimas ir idėja — iš **GTA Kaunas**: legendinio lietuviško modo, kuris 2005–2006 m. GTA Vice City veiksmą perkėlė į Kauną — su lietuviškais tekstais ir lietuvišku radiju. GTA KAUNAS 2 tą pačią tradiciją tęsia ant GTA VI: žaidimas tekstais ir subtitrais tampa lietuviškas. Kaip ir anuomet, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
 Ko modas **nedaro**:
 

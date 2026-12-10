@@ -2,7 +2,7 @@
 
 ## 0.4.10 — 2026-12-10
 
-- Pataisytas aprašymas: aiškiai pasakyta, kad lietuviškai rodomi ne tik sąsajos užrašai, bet ir **subtitrai** (veikėjų balsai lieka anglų kalba).
+- Pataisytas aprašymas: aiškiai pasakyta, kad lietuviškai rodomi ne tik sąsajos užrašai, bet ir **subtitrai** (veikėjų balsai lieka anglų kalba); įkvėpimas įvardytas tiksliai — **GTA Kaunas**, lietuviškas GTA Vice City modas, perkėlęs veiksmą į Kauną.
 - Failai ir vertimo eilutės nepakito.
 
 ## 0.4.9 — 2026-12-10
