@@ -3,11 +3,14 @@ chcp 65001 >nul
 setlocal
 title GTA KAUNAS 2
 
+color 0B
 echo.
-echo   ==========================================
-echo        G T A   K A U N A S   2
-echo        Lietuviškas vertimas
-echo   ==========================================
+echo   ╔════════════════════════════════════════╗
+echo   ║      ◆ G T A   K A U N A S   2 ◆       ║
+echo   ║          LIETUVIŠKAS VERTIMAS          ║
+echo   ║         ◆ ─────── ◆ ─────── ◆          ║
+echo   ╚════════════════════════════════════════╝
+color
 echo.
 
 set "PKG=%~dp0"

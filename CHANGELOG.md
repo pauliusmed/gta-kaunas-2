@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.8 — 2026-12-10
+
+- Paleidiklio langas papuoštas: rėmelis su simboliais ir mėlyna spalva atidarant.
+- Vertimo eilutės ir `lt_hook.dll` nepakito.
+
 ## 0.4.7 — 2026-12-10
 
 - Atnaujintos **393** eilutės (384 pataisytos, 9 naujos). Pašalintų eilučių nėra.
