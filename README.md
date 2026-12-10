@@ -8,9 +8,20 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.5`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
+
+## Kas tai
+
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 562 ekrano tekstai** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomi lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+
+Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik tekstų vertimas, paruoštas entuziastų.
+
+Ko modas **nedaro**:
+
+- Verčia tik tekstus ekrane. Veikėjų balsai ir dialogai lieka tokie, kokie yra žaidime — bet visas „popierinis“ žaidimo pasaulis (telefonas, meniu, užrašai) tampa lietuviškas.
+- Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą GTA VI Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
 
 ## Reikalavimai
 

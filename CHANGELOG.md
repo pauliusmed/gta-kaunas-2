@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.6 — 2026-12-10
+
+- Patobulintas aprašymas: aiškiau, kas modas yra, kuo ypatingas, kiek tekstų verčia (556 562) ir ko reikia, kad jis veiktų.
+- Failai ir vertimo tekstai nepakito.
+
 ## 0.4.5 — 2026-12-10
 
 - Paleidiklis dabar pats patikrina, ar nėra naujesnio vertimo: paleidus `GTA KAUNAS 2.cmd`, jis palygina vertimo failą su naujausiu leidimu ir, jei reikia, atsisiunčia bei įdiegia naują vertimą (senas failas išsaugomas kaip atsarginė kopija).
