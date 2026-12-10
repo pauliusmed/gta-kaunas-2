@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.10 — 2026-12-10
+
+- Pataisytas aprašymas: aiškiai pasakyta, kad lietuviškai rodomi ne tik sąsajos užrašai, bet ir **subtitrai** (veikėjų balsai lieka anglų kalba).
+- Failai ir vertimo eilutės nepakito.
+
 ## 0.4.9 — 2026-12-10
 
 - Paleidiklio banner'is Miami stiliumi: neoninis cyan/magenta rėmelis ir didelės „VI“ raidės iš blokų, su lietuviškais akcentais.

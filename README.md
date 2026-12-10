@@ -14,13 +14,13 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xb
 
 ## Kas tai
 
-GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 571 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 571 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
 Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
 Ko modas **nedaro**:
 
-- Verčia tik eilutes ekrane. Veikėjų balsai ir dialogai lieka tokie, kokie yra žaidime — bet visas „popierinis“ žaidimo pasaulis (telefonas, meniu, užrašai) tampa lietuviškas.
+- Veikėjų balsai lieka anglų kalba (modas neperkalba žaidimo), bet **subtitrai rodomi lietuviškai** — dialogus girdi angliškai, o skaitai lietuviškai. Visas „popierinis“ žaidimo pasaulis (telefonas, meniu, užrašai) taip pat lietuviškas.
 - Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą GTA VI Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
 
 ## Reikalavimai
