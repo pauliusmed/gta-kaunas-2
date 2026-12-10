@@ -14,13 +14,13 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xb
 
 ## Kas tai
 
-GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 562 ekrano tekstai** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomi lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 562 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
-Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik tekstų vertimas, paruoštas entuziastų.
+Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
 Ko modas **nedaro**:
 
-- Verčia tik tekstus ekrane. Veikėjų balsai ir dialogai lieka tokie, kokie yra žaidime — bet visas „popierinis“ žaidimo pasaulis (telefonas, meniu, užrašai) tampa lietuviškas.
+- Verčia tik eilutes ekrane. Veikėjų balsai ir dialogai lieka tokie, kokie yra žaidime — bet visas „popierinis“ žaidimo pasaulis (telefonas, meniu, užrašai) tampa lietuviškas.
 - Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą GTA VI Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
 
 ## Reikalavimai
@@ -34,12 +34,12 @@ Ko modas **nedaro**:
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
 2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
 3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
-4. Žaidime atidarykite meniu arba telefoną iš naujo — tekstai bus lietuviški.
+4. Žaidime atidarykite meniu arba telefoną iš naujo — eilutės bus lietuviškos.
 
 ## Struktūra
 
 - `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į LARP.
 - `Atnaujinti.ps1` (vidinis) — naujinimo tikrinimas iš GitHub leidimų; paleidžiamas automatiškai iš `.cmd`.
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
-- `packs/lt_ui.bin` — lietuviškų tekstų paketas (556 562 įrašai).
+- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 562 eilutės).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).

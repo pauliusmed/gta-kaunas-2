@@ -2,8 +2,8 @@
 
 ## 0.4.6 — 2026-12-10
 
-- Patobulintas aprašymas: aiškiau, kas modas yra, kuo ypatingas, kiek tekstų verčia (556 562) ir ko reikia, kad jis veiktų.
-- Failai ir vertimo tekstai nepakito.
+- Patobulintas aprašymas: aiškiau, kas modas yra, kuo ypatingas, kiek eilučių verčia (556 562) ir ko reikia, kad jis veiktų.
+- Failai ir vertimo eilutės nepakito.
 
 ## 0.4.5 — 2026-12-10
 
