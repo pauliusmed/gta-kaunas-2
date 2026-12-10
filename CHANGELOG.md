@@ -1,5 +1,13 @@
 # Pakeitimų žurnalas
 
+## 0.4.7 — 2026-12-10
+
+- Atnaujintos **393** eilutės (384 pataisytos, 9 naujos). Pašalintų eilučių nėra.
+- Baro meniu: suvienodinti kokteilių pavadinimai („Gin Martini“ → „„Martini“ su džinu“, naujas „„Old Fashioned““), alaus šešių vienetų pakuotės dabar vadinamos sikspakais („„Barracho“ alaus sikspakas“).
+- Policijos ir paieškos terminai suvienodinti („Mentai perspėti“ → „Policija įspėta“, „Lose the cops“ → „Paspruk nuo policijos“).
+- Naujos eilutės: „Furgonai“, „Čoperis“, „Sąsaja“.
+- Paleidiklis, `lt_hook.dll` ir banneris nepakito.
+
 ## 0.4.6 — 2026-12-10
 
 - Patobulintas aprašymas: aiškiau, kas modas yra, kuo ypatingas, kiek eilučių verčia (556 562) ir ko reikia, kad jis veiktų.

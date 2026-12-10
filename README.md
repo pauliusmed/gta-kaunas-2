@@ -14,7 +14,7 @@ Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xb
 
 ## Kas tai
 
-GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 562 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 571 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
 Modas įkvėptas legendinių lietuviškų vertimų tradicijos — tų pačių, kurie kadaise į lietuvių kalbą „paleisdavo“ Vice City ir kitus GTA žaidimus. Kaip ir tada, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
@@ -41,5 +41,5 @@ Ko modas **nedaro**:
 - `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į LARP.
 - `Atnaujinti.ps1` (vidinis) — naujinimo tikrinimas iš GitHub leidimų; paleidžiamas automatiškai iš `.cmd`.
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
-- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 562 eilutės).
+- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 571 eilutė).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).
