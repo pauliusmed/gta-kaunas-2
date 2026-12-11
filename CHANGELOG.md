@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.12 — 2026-12-11
+
+- Rankiniu būdu nurodžius Vodka aplanką, vertimas įdiegiamas ir į jį (anksčiau buvo ieškomas tik AmericasLauncher kelias; ranka išpakuota Vodka buvo praleidžiama).
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.11).
+
 ## 0.4.11 — 2026-12-11
 
 - Atnaujintos **132** eilutės (127 pataisytos, 5 naujos). Pašalintų eilučių nėra.

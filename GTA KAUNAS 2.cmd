@@ -70,8 +70,17 @@ if not defined FOUND (
 )
 if not defined FOUND (
     echo   Nerastas nei CNF LARP, nei Vodka aplankas.
-    set /p "LARP=Įveskite LARP aplanko kelią: "
-    if exist "%LARP%\bin\larp.exe" (
+    set /p "LARP=Įveskite LARP arba Vodka aplanko kelią: "
+    if exist "%LARP%\vodka.exe" (
+        call :install_home "%LARP%" "Vodka"
+        fc /b "%PKG%\packs\lt_ui.bin" "%LARP%\lt_ui.bin" >nul 2>&1
+        if errorlevel 1 (
+            copy /Y "%PKG%\packs\lt_ui.bin" "%LARP%\lt_ui.bin" >nul
+            echo   [Vodka] Atnaujintas lt_ui.bin prie exe
+        )
+        set "FOUND=1"
+    )
+    if not defined FOUND if exist "%LARP%\bin\larp.exe" (
         call :install_home "%LARP%" "CNF LARP"
         set "FOUND=1"
     )
