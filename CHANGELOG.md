@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.13 — 2026-12-11
+
+- Paleidiklis dabar atsinaujina **pilnai**: paleidus senesnę versiją, ji pati parsisiunčia naujausią leidimą ir pakeičia visus paketo failus (paleidiklis pasikeičia užsidarius langui — paleiskite dar kartą). Taip senas paketas iškart gauna naujausias funkcijas (pvz. Vodka palaikymą), ne tik naują vertimą.
+- Jei turite versiją iki 0.4.12, atsisiųskite šį leidimą ranka — nuo jo toliau atsinaujins pats.
+- Vertimo eilutės nepakito (tas pats paketas kaip v0.4.11).
+
 ## 0.4.12 — 2026-12-11
 
 - Rankiniu būdu nurodžius Vodka aplanką, vertimas įdiegiamas ir į jį (anksčiau buvo ieškomas tik AmericasLauncher kelias; ranka išpakuota Vodka buvo praleidžiama).

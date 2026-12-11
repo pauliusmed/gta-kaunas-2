@@ -94,6 +94,10 @@ if not defined FOUND (
 echo   Vertimas paruoštas.
 echo.
 echo   Įdiegta. Dabar paleiskite žaidimą per savo launcherį.
+if exist "%PKG%UPDATE_PENDING.txt" (
+    del "%PKG%UPDATE_PENDING.txt"
+    echo   Modas buvo atnaujintas siame paleidime. Paleiskite GTA KAUNAS 2.cmd dar karta.
+)
 echo.
 pause
 exit /b 0

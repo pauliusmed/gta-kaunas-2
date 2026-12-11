@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.11`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.13`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -39,7 +39,8 @@ Ko modas **nedaro**:
 ## Struktūra
 
 - `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į rastus CNF/Vodka namus.
-- `Atnaujinti.ps1` (vidinis) — naujinimo tikrinimas iš GitHub leidimų; paleidžiamas automatiškai iš `.cmd`.
+- `Atnaujinti.ps1` (vidinis) — pilnas naujinimas iš GitHub leidimų (modas + vertimas); paleidžiamas automatiškai iš `.cmd`.
+- `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
 - `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 576 eilutės).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).
