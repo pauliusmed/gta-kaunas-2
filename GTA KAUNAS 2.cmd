@@ -21,17 +21,6 @@ echo %ESC%[0m
 echo.
 
 set "PKG=%~dp0"
-set "LARP=%LOCALAPPDATA%\CNF-Larp-Community"
-if not exist "%LARP%\bin\larp.exe" set "LARP=%LOCALAPPDATA%\CNF-Larp"
-if not exist "%LARP%\bin\larp.exe" (
-    echo   Nerastas LARP aplankas.
-    set /p "LARP=Įveskite LARP aplanko kelią: "
-)
-if not exist "%LARP%\bin\larp.exe" (
-    echo   KLAIDA: nerastas "%LARP%\bin\larp.exe".
-    pause
-    exit /b 1
-)
 
 if not exist "%PKG%\mods\lt_hook.dll" (
     echo   KLAIDA: trūksta "%PKG%\mods\lt_hook.dll".
@@ -50,30 +39,72 @@ if exist "%PKG%Atnaujinti.ps1" (
     echo.
 )
 
-if not exist "%LARP%\mods" mkdir "%LARP%\mods"
-if not exist "%LARP%\packs" mkdir "%LARP%\packs"
-
-echo   LARP: %LARP%
-echo   Tikrinu vertimo failus...
-
-fc /b "%PKG%\mods\lt_hook.dll" "%LARP%\mods\lt_hook.dll" >nul 2>&1
+reg query HKCU\Environment /v LT_HOOK_DELAY_MS >nul 2>&1
 if errorlevel 1 (
-    if exist "%LARP%\mods\lt_hook.dll" copy /Y "%LARP%\mods\lt_hook.dll" "%LARP%\mods\lt_hook.dll.bak" >nul
-    copy /Y "%PKG%\mods\lt_hook.dll" "%LARP%\mods\lt_hook.dll" >nul
-    echo   Atnaujintas lt_hook.dll
+    setx LT_HOOK_DELAY_MS 12000 >nul
+    echo   Nustatytas LT_HOOK_DELAY_MS=12000 Vodka paleidimui.
 )
 
-fc /b "%PKG%\packs\lt_ui.bin" "%LARP%\packs\lt_ui.bin" >nul 2>&1
-if errorlevel 1 (
-    if exist "%LARP%\packs\lt_ui.bin" copy /Y "%LARP%\packs\lt_ui.bin" "%LARP%\packs\lt_ui.bin.bak" >nul
-    copy /Y "%PKG%\packs\lt_ui.bin" "%LARP%\packs\lt_ui.bin" >nul
-    echo   Atnaujintas lt_ui.bin
+set "FOUND="
+set "VODKA_DIR=%LOCALAPPDATA%\AmericasLauncher\sources\vodka\target\release"
+if exist "%VODKA_DIR%\vodka.exe" (
+    call :install_home "%VODKA_DIR%" "Vodka"
+    set "FOUND=1"
+    fc /b "%PKG%\packs\lt_ui.bin" "%VODKA_DIR%\lt_ui.bin" >nul 2>&1
+    if errorlevel 1 (
+        copy /Y "%PKG%\packs\lt_ui.bin" "%VODKA_DIR%\lt_ui.bin" >nul
+        echo   [Vodka] Atnaujintas lt_ui.bin prie exe
+    )
+)
+set "LARP=%LOCALAPPDATA%\CNF-Larp-Community"
+if exist "%LARP%\bin\larp.exe" (
+    call :install_home "%LARP%" "CNF LARP"
+    set "FOUND=1"
+)
+if not defined FOUND (
+    set "LARP=%LOCALAPPDATA%\CNF-Larp"
+    if exist "%LARP%\bin\larp.exe" (
+        call :install_home "%LARP%" "CNF LARP"
+        set "FOUND=1"
+    )
+)
+if not defined FOUND (
+    echo   Nerastas nei CNF LARP, nei Vodka aplankas.
+    set /p "LARP=Įveskite LARP aplanko kelią: "
+    if exist "%LARP%\bin\larp.exe" (
+        call :install_home "%LARP%" "CNF LARP"
+        set "FOUND=1"
+    )
+)
+if not defined FOUND (
+    echo   KLAIDA: nerastas LARP/Vodka aplankas.
+    pause
+    exit /b 1
 )
 
 echo   Vertimas paruoštas.
 echo.
-
-echo   Įdiegta. Dabar paleiskite žaidimą per savo LARP launcherį.
+echo   Įdiegta. Dabar paleiskite žaidimą per savo launcherį.
 echo.
 pause
+exit /b 0
+
+:install_home
+set "HOME_DIR=%~1"
+set "HOME_LABEL=%~2"
+if not exist "%HOME_DIR%\mods" mkdir "%HOME_DIR%\mods"
+if not exist "%HOME_DIR%\packs" mkdir "%HOME_DIR%\packs"
+echo   %HOME_LABEL%: %HOME_DIR%
+fc /b "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul 2>&1
+if errorlevel 1 (
+    if exist "%HOME_DIR%\mods\lt_hook.dll" copy /Y "%HOME_DIR%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll.bak" >nul
+    copy /Y "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul
+    echo   [%HOME_LABEL%] Atnaujintas lt_hook.dll
+)
+fc /b "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul 2>&1
+if errorlevel 1 (
+    if exist "%HOME_DIR%\packs\lt_ui.bin" copy /Y "%HOME_DIR%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin.bak" >nul
+    copy /Y "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul
+    echo   [%HOME_LABEL%] Atnaujintas lt_ui.bin
+)
 exit /b 0

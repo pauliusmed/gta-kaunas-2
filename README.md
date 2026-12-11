@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.6`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.11`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -21,18 +21,18 @@ Pavadinimas ir idėja — iš **GTA Kaunas**: legendinio lietuviško modo, kuris
 Ko modas **nedaro**:
 
 - Veikėjų balsai lieka anglų kalba (modas neperkalba žaidimo), bet **subtitrai rodomi lietuviškai** — dialogus girdi angliškai, o skaitai lietuviškai. Visa žaidimo sąsaja ir ekrano užrašai (telefonas, meniu, parduotuvės) taip pat lietuviški.
-- Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą GTA VI Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
+- Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą GTA VI Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) arba Vodka sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
 
 ## Reikalavimai
 
 - Teisėtai turima GTA VI Xbox Series X|S kopija (palaikomas build'as tikrinamas paleidimo metu).
 - Windows 10/11 x64.
-- **LARP (LarpCity / CNF)** v1.2.3–v1.2.6-rc.1 Windows NVIDIA (kiti portai nepalaikomi).
+- **LARP (LarpCity / CNF)** Windows NVIDIA arba **Vodka** (per AmericasLauncher; NVIDIA RTX korta).
 
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į `%LOCALAPPDATA%\CNF-Larp-Community\`.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP (CNF) ir/arba Vodka aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą.
 3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
 4. Žaidime atidarykite meniu arba telefoną iš naujo — eilutės bus lietuviškos.
 

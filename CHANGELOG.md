@@ -1,5 +1,14 @@
 # Pakeitimų žurnalas
 
+## 0.4.11 — 2026-12-11
+
+- Atnaujintos **132** eilutės (127 pataisytos, 5 naujos). Pašalintų eilučių nėra.
+- Drabužių ir avalynės pavadinimai: „Sneakers“ → „Sportbačiai“, „Heels“ → „Aukštakulniai“, „Tennis Shoes“ → „Teniso bateliai“, kargo šortų formulavimai suvienodinti.
+- Veiksmų formuluotės: „Shower“ → „Nusiprausti duše“, „Move Hands“ → „Judinti rankas“.
+- Naujos eilutės: „Skardinė“, „Intensyviosios terapijos skyrius“.
+- Paleidiklis dabar palaiko ir **Vodka** build'ą: vertimą įdiegs ir į CNF LARP namą, ir į Vodka (AmericasLauncher) aplanką — kurį randa, į tą ir įdiegs.
+- `lt_hook.dll` ir banneris nepakito.
+
 ## 0.4.10 — 2026-12-10
 
 - Pataisytas aprašymas: aiškiai pasakyta, kad lietuviškai rodomi ne tik sąsajos užrašai, bet ir **subtitrai** (veikėjų balsai lieka anglų kalba); įkvėpimas įvardytas tiksliai — **GTA Kaunas**, lietuviškas GTA Vice City modas, perkėlęs veiksmą į Kauną.
