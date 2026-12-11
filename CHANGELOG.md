@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.14 — 2026-12-11
+
+- Diegimo lange matomos progreso eilutės („Kopijuoju..."), kad nesijaustų „užstrigo" — ypač kai antivirusas skenuoja 28 MB vertimo failą.
+- Vertimas į namus kopijuojamas be tarpinės `.bak` kopijos (dingsta viena 28 MB kopija ir skenavimas); senas pack'as lieka tik paketo aplanke `.bak` pavidalu.
+- Vertimo eilutės nepakito (tas pats paketas kaip v0.4.11).
+
 ## 0.4.13 — 2026-12-11
 
 - Paleidiklis dabar atsinaujina **pilnai**: paleidus senesnę versiją, ji pati parsisiunčia naujausią leidimą ir pakeičia visus paketo failus (paleidiklis pasikeičia užsidarius langui — paleiskite dar kartą). Taip senas paketas iškart gauna naujausias funkcijas (pvz. Vodka palaikymą), ne tik naują vertimą.

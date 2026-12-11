@@ -110,13 +110,14 @@ if not exist "%HOME_DIR%\packs" mkdir "%HOME_DIR%\packs"
 echo   %HOME_LABEL%: %HOME_DIR%
 fc /b "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul 2>&1
 if errorlevel 1 (
+    echo   [%HOME_LABEL%] Kopijuoju lt_hook.dll...
     if exist "%HOME_DIR%\mods\lt_hook.dll" copy /Y "%HOME_DIR%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll.bak" >nul
     copy /Y "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul
     echo   [%HOME_LABEL%] Atnaujintas lt_hook.dll
 )
 fc /b "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul 2>&1
 if errorlevel 1 (
-    if exist "%HOME_DIR%\packs\lt_ui.bin" copy /Y "%HOME_DIR%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin.bak" >nul
+    echo   [%HOME_LABEL%] Kopijuoju lt_ui.bin, gali uztrukti...
     copy /Y "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul
     echo   [%HOME_LABEL%] Atnaujintas lt_ui.bin
 )
