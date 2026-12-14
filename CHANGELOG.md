@@ -1,5 +1,13 @@
 # Pakeitimų žurnalas
 
+## 0.4.15 — 2026-12-14
+
+- Didžiausias vertimo atnaujinimas nuo v0.4.11: įtrauktos gruodžio 12–14 auditų partijos, tarp jų **1413 kontekstinių sąsajos pataisų** (gruodžio 13–14 auditas su atkurtomis praleistomis eilutėmis).
+- Gruodžio 12 naktiniai auditai: įranga, valdymas ir telefonas lyginti su penkiomis kalbomis; žemėlapio vietovės, maisto ir veiklų etiketės, valgymo ir žaidėjo poreikių formuluotės.
+- Gruodžio 11 popietės partijos: inventoriaus, krepšinio ir transporto sąsaja, 31 dviprasmiškas daiktų ir veiksmų užrašas, 25 užduočių ir valdymo tekstai, amerikietiškojo futbolo kamuolio pavadinimas; atkurtos skardinės ir kiti trumpi užrašai.
+- Pakete dabar **556 726** eilutės (buvo 556 576).
+- Paleidiklis ir `lt_hook.dll` nepakito.
+
 ## 0.4.14 — 2026-12-11
 
 - Diegimo lange matomos progreso eilutės („Kopijuoju..."), kad nesijaustų „užstrigo" — ypač kai antivirusas skenuoja 28 MB vertimo failą.
