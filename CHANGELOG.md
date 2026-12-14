@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.16 — 2026-12-15
+
+- BuckMe (bankinė telefonų programėlė) vertimo auditas: išversti pervedimo patvirtinimo ir užklausų tekstai, atkurtos 3 veiksmų etiketės, pataisyta **37** taupymo ir bankininkystės etiketės.
+- Pakete dabar **556 729** eilutės (buvo 556 726).
+- Paleidiklis ir `lt_hook.dll` nepakito.
+
 ## 0.4.15 — 2026-12-14
 
 - Didžiausias vertimo atnaujinimas nuo v0.4.11: įtrauktos gruodžio 12–14 auditų partijos, tarp jų **1413 kontekstinių sąsajos pataisų** (gruodžio 13–14 auditas su atkurtomis praleistomis eilutėmis).
