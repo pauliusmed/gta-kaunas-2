@@ -8,13 +8,13 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.16`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.17`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
 ## Kas tai
 
-GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 576 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 744 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
 Pavadinimas ir idėja — iš **GTA Kaunas**: legendinio lietuviško modo, kuris 2005–2006 m. GTA Vice City veiksmą perkėlė į Kauną — su lietuviškais tekstais ir lietuvišku radiju. GTA KAUNAS 2 tą pačią tradiciją tęsia ant GTA VI: žaidimas tekstais ir subtitrais tampa lietuviškas. Kaip ir anuomet, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
@@ -42,5 +42,5 @@ Ko modas **nedaro**:
 - `Atnaujinti.ps1` (vidinis) — pilnas naujinimas iš GitHub leidimų (modas + vertimas); paleidžiamas automatiškai iš `.cmd`.
 - `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
-- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 576 eilutės).
+- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 744 eilutės).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).

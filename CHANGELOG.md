@@ -1,5 +1,13 @@
 # Pakeitimų žurnalas
 
+## 0.4.17 — 2026-12-15
+
+- Transporto kapoto užrašai: du `Hood` užrašai, klaidingai išversti kaip „Rajonas“, pataisyti į „Kapotas“; patikslinti `Stripped Hood`, `Vented Hood`, `Custom Hood` ir `Carbon Inset Hood`. Rajono reikšmė dialoguose nepakito.
+- Atkurtos 3 „Jack“ veiksmų etiketės („Pavogti“) — jos buvo praleistos kaip asmenvardžiai, nors PL/RU/ES/FR rodo veiksmą; atskira veikėjo vardo etiketė nepakeista.
+- 13 papildomų trumpų UI užrašų: 12 praleistų eilučių (taksi valdymas, žinučių atsakymai, sporto rodiklis, losjonas, dienų santrumpos) ir viena klaidinga taksi būsena; arkados inicialai nepakeisti.
+- Pakete dabar **556 744** eilutės (buvo 556 729).
+- Paleidiklis ir `lt_hook.dll` nepakito.
+
 ## 0.4.16 — 2026-12-15
 
 - BuckMe (bankinė telefonų programėlė) vertimo auditas: išversti pervedimo patvirtinimo ir užklausų tekstai, atkurtos 3 veiksmų etiketės, pataisyta **37** taupymo ir bankininkystės etiketės.
