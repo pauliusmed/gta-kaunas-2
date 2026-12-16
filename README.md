@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus lietuvių kalbos vertimo modas (beta `0.4.19`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus lietuvių kalbos vertimo modas (beta `0.4.20`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -32,14 +32,15 @@ Ko modas **nedaro**:
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP (CNF), Vodka ir custom (pvz. BluTiger) aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — viename lange jis suras LARP (CNF), Vodka ir custom (pvz. BluTiger) aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs su procentais, patikrins SHA-256 ir atsinaujins tame pačiame lange be „paleiskite dar kartą“), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą. Pabaigoje pamatysite „VISKAS BAIGTA“ (arba aiškų klaidos paaiškinimą) — tada langą galima uždaryti.
 3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
 4. Žaidime atidarykite meniu arba telefoną iš naujo — eilutės bus lietuviškos.
 
 ## Struktūra
 
-- `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į rastus CNF, Vodka ir custom namus.
-- `Atnaujinti.ps1` (vidinis) — pilnas naujinimas iš GitHub leidimų (modas + vertimas); paleidžiamas automatiškai iš `.cmd`.
+- `GTA KAUNAS 2.cmd` — plonas, nekintantis paleidiklis: iškviečia `Atnaujinti.ps1` tame pačiame lange.
+- `Atnaujinti.ps1` — patikrina GitHub leidimą, atsiunčia ir patikrina SHA-256, pakeičia paketo failus (be „paleiskite dar kartą“) ir perduoda darbą `Diegti.ps1`.
+- `Diegti.ps1` — randa CNF, Vodka ir custom namus, lygina esamų failų SHA-256, kopijuoja `lt_hook.dll` ir `lt_ui.bin` su pažangos procentais, rodo aiškų galutinį rezultatą.
 - `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
 - `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 744 eilutės).

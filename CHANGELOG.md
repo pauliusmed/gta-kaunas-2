@@ -1,5 +1,13 @@
 # Pakeitimų žurnalas
 
+## 0.4.20 — 2026-12-16
+
+- Diegiklis perrašytas į **vieno lango srautą**: `GTA KAUNAS 2.cmd` liko plonas ir stabilus, o visas darbas vyksta PowerShell’e (`Atnaujinti.ps1` → `Diegti.ps1`). Dingo savęs perrašinėjimas, tylus PowerShell keitiklis ir klaidinantis „Paleiskite GTA KAUNAS 2.cmd dar kartą“.
+- Aiškus progresas ir patikra: atsisiuntimas rodo procentus ir MB, ZIP bei `lt_ui.bin` tikrinami SHA-256, kopijuojama per laikiną failą (`.tmp`) ir po to perkeliama; 28 MB paketo kopijavimas rodo procentus, esami failai lyginami pagal SHA-256 (jei jau naujausi — neperrašomi). Pabaigoje aiškiai rašoma „VISKAS BAIGTA“ ir „Šį langą galima uždaryti“, o klaidos atveju — kas nepavyko ir ką daryti (pvz., užimtas failas, kai paleistas žaidimas).
+- Pašalintas senų versijų „UPDATE_PENDING“ ratas: naujasis diegiklis paliktą žymeklį tyliai ištrina ir nebereikalauja antro paleidimo. Jei nėra interneto, įspėja ir įdiegia jau turimą versiją. Jei nerastas nei CNF, nei Vodka namas — paprašo kelio arba aiškiai praneša klaidą.
+- Su senomis (≤0.4.19) kopijomis pirmasis atnaujinimas dar vyksta senuoju jų kodu (jo pakeisti diske neįmanoma), todėl tada dar gali pasirodyti senasis „paleiskite dar kartą“; nuo kito paleidimo įsigalioja naujasis srautas.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.17–v0.4.19; 556 744 eilutės).
+
 ## 0.4.19 — 2026-12-16
 
 - Diegimo lange aiškiai matoma, kad darbas vyksta: prieš ilgą `lt_ui.bin` kopijavimą rodomas įspėjimas „VYKSTA … Prašome palaukti ir NEUŽDARYKITE lango“, kopijavimo metu eina taškai, o kiekvienam namui baigus — `[OK] Baigta`. Lango antraštė kopijavimo metu taip pat rodo „VYKSTA“. Anksčiau tylus kopijavimas (ypač su antivirusu) atrodė kaip sustingimas.
