@@ -56,6 +56,27 @@ if exist "%VODKA_DIR%\vodka.exe" (
         echo   [Vodka] Atnaujintas lt_ui.bin prie exe
     )
 )
+rem Custom Runner / BluTiger drop-in namai (pvz. vodka-legacy, BluTiger RDNA1):
+for /d %%D in ("%LOCALAPPDATA%\AmericasLauncher\sources\*") do (
+    if exist "%%D\target\release\vodka.exe" if /i not "%%D"=="%LOCALAPPDATA%\AmericasLauncher\sources\vodka" (
+        call :install_home "%%D\target\release" "Vodka custom"
+        fc /b "%PKG%\packs\lt_ui.bin" "%%D\target\release\lt_ui.bin" >nul 2>&1
+        if errorlevel 1 (
+            copy /Y "%PKG%\packs\lt_ui.bin" "%%D\target\release\lt_ui.bin" >nul
+            echo   [Vodka custom] Atnaujintas lt_ui.bin prie exe
+        )
+        set "FOUND=1"
+    )
+)
+if exist "%LOCALAPPDATA%\AmericasLauncher\releases\custom\vodka.exe" (
+    call :install_home "%LOCALAPPDATA%\AmericasLauncher\releases\custom" "Vodka custom"
+    fc /b "%PKG%\packs\lt_ui.bin" "%LOCALAPPDATA%\AmericasLauncher\releases\custom\lt_ui.bin" >nul 2>&1
+    if errorlevel 1 (
+        copy /Y "%PKG%\packs\lt_ui.bin" "%LOCALAPPDATA%\AmericasLauncher\releases\custom\lt_ui.bin" >nul
+        echo   [Vodka custom] Atnaujintas lt_ui.bin prie exe
+    )
+    set "FOUND=1"
+)
 set "LARP=%LOCALAPPDATA%\CNF-Larp-Community"
 if exist "%LARP%\bin\larp.exe" (
     call :install_home "%LARP%" "CNF LARP"

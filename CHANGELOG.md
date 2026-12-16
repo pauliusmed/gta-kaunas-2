@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.18 — 2026-12-16
+
+- Diegiklis (`GTA KAUNAS 2.cmd`) dabar automatiškai randa ir **AmericasLauncher custom runnerių** namus (`sources\*\target\release` su `vodka.exe`, `releases\custom`) — įskaitant **BluTiger `larp-amd-rdna1`** rt-off-vodka build'ą, įdėtą į pilną Vodka namą (RDNA1 / RX 5700 XT). CNF namuose BluTiger rt-off (`bin\larp.exe`) installeris rasdavo ir anksčiau.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.17; 556 744 eilutės). Keičiasi tik diegiklio namų paieška.
+
 ## 0.4.17 — 2026-12-15
 
 - Transporto kapoto užrašai: du `Hood` užrašai, klaidingai išversti kaip „Rajonas“, pataisyti į „Kapotas“; patikslinti `Stripped Hood`, `Vented Hood`, `Custom Hood` ir `Carbon Inset Hood`. Rajono reikšmė dialoguose nepakito.

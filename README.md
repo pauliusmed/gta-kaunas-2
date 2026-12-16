@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.17`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus **GTA VI** lietuvių kalbos vertimo modas (beta `0.4.18`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -27,18 +27,18 @@ Ko modas **nedaro**:
 
 - Teisėtai turima GTA VI Xbox Series X|S kopija (palaikomas build'as tikrinamas paleidimo metu).
 - Windows 10/11 x64.
-- Žaidimas, paleidžiamas per **LARP (CNF)** (NVIDIA arba AMD build'as) arba **Vodka** (AmericasLauncher). GPU reikalavimus kelia pats sluoksnis (pvz. Vodkai reikia NVIDIA RTX), o modas veikia ten, kur žaidimas veikia.
+- Žaidimas, paleidžiamas per **LARP (CNF)** (NVIDIA arba AMD build'as) arba **Vodka** (AmericasLauncher). GPU reikalavimus kelia pats sluoksnis (pvz. Vodkai reikia NVIDIA RTX), o modas veikia ten, kur žaidimas veikia. Veikia ir AmericasLauncher custom runnerių namuose bei **BluTiger `larp-amd-rdna1`** (RDNA1) build'uose, įdėtuose į pilną CNF/Vodka namą.
 
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP (CNF) ir/arba Vodka aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — jis suras LARP (CNF), Vodka ir custom (pvz. BluTiger) aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs ir įdiegs jį automatiškai), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą.
 3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
 4. Žaidime atidarykite meniu arba telefoną iš naujo — eilutės bus lietuviškos.
 
 ## Struktūra
 
-- `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į rastus CNF/Vodka namus.
+- `GTA KAUNAS 2.cmd` — pagrindinis diegiklis: patikrina naujinimą ir įdiegia vertimą į rastus CNF, Vodka ir custom namus.
 - `Atnaujinti.ps1` (vidinis) — pilnas naujinimas iš GitHub leidimų (modas + vertimas); paleidžiamas automatiškai iš `.cmd`.
 - `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
