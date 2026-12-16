@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.19 — 2026-12-16
+
+- Diegimo lange aiškiai matoma, kad darbas vyksta: prieš ilgą `lt_ui.bin` kopijavimą rodomas įspėjimas „VYKSTA … Prašome palaukti ir NEUŽDARYKITE lango“, kopijavimo metu eina taškai, o kiekvienam namui baigus — `[OK] Baigta`. Lango antraštė kopijavimo metu taip pat rodo „VYKSTA“. Anksčiau tylus kopijavimas (ypač su antivirusu) atrodė kaip sustingimas.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.17/0.4.18; 556 744 eilutės). Keičiasi tik diegiklio eigos rodymas.
+
 ## 0.4.18 — 2026-12-16
 
 - Diegiklis (`GTA KAUNAS 2.cmd`) dabar automatiškai randa ir **AmericasLauncher custom runnerių** namus (`sources\*\target\release` su `vodka.exe`, `releases\custom`) — įskaitant **BluTiger `larp-amd-rdna1`** rt-off-vodka build'ą, įdėtą į pilną Vodka namą (RDNA1 / RX 5700 XT). CNF namuose BluTiger rt-off (`bin\larp.exe`) installeris rasdavo ir anksčiau.

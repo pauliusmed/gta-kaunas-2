@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-setlocal
+setlocal EnableDelayedExpansion
 title GTA KAUNAS 2
 
 for /F %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
@@ -126,9 +126,16 @@ exit /b 0
 :install_home
 set "HOME_DIR=%~1"
 set "HOME_LABEL=%~2"
+title GTA KAUNAS 2 - VYKSTA, prasome palaukti...
+set "GK_TMP=%HOME_DIR%\packs\lt_ui.bin.tmp"
+set "GK_DONE=%TEMP%\gk-done-%RANDOM%.txt"
+> "%TEMP%\gk-copybg.cmd" echo @echo off
+>> "%TEMP%\gk-copybg.cmd" echo copy /Y "%PKG%\packs\lt_ui.bin" "!GK_TMP!" ^>nul 2^>^&1
+>> "%TEMP%\gk-copybg.cmd" echo if errorlevel 1 (echo fail^>"!GK_DONE!") else (echo done^>"!GK_DONE!")
 if not exist "%HOME_DIR%\mods" mkdir "%HOME_DIR%\mods"
 if not exist "%HOME_DIR%\packs" mkdir "%HOME_DIR%\packs"
 echo   %HOME_LABEL%: %HOME_DIR%
+echo   Tikrinu esama lt_hook.dll...
 fc /b "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul 2>&1
 if errorlevel 1 (
     echo   [%HOME_LABEL%] Kopijuoju lt_hook.dll...
@@ -136,10 +143,45 @@ if errorlevel 1 (
     copy /Y "%PKG%\mods\lt_hook.dll" "%HOME_DIR%\mods\lt_hook.dll" >nul
     echo   [%HOME_LABEL%] Atnaujintas lt_hook.dll
 )
+echo   Tikrinu esama lt_ui.bin...
 fc /b "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul 2>&1
 if errorlevel 1 (
-    echo   [%HOME_LABEL%] Kopijuoju lt_ui.bin, gali uztrukti...
-    copy /Y "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul
-    echo   [%HOME_LABEL%] Atnaujintas lt_ui.bin
+    echo.
+    echo   *** VYKSTA: [%HOME_LABEL%] kopijuoju lt_ui.bin ***
+    echo   *** Prasome palaukti ir NEUZDArykite lango - taskai reiskia, kad dirbama ***
+    echo   ^(antivirusas kartais ilgai tikrina 28 MB faila^)
+    if exist "!GK_TMP!" del "!GK_TMP!" >nul 2>&1
+    if exist "!GK_DONE!" del "!GK_DONE!" >nul 2>&1
+    start /b cmd /c "%TEMP%\gk-copybg.cmd"
+    for /l %%i in (1,1,600) do (
+        if not exist "!GK_DONE!" (
+            echo | set /p =.
+            ping -n 1 -w 100 127.0.0.1 >nul
+        )
+    )
+    echo.
+    set "GK_RES="
+    if exist "!GK_DONE!" set /p GK_RES=<"!GK_DONE!"
+    if "!GK_RES!"=="done" (
+        fc /b "%PKG%\packs\lt_ui.bin" "!GK_TMP!" >nul 2>&1
+        if errorlevel 1 (
+            echo   KLAIDA: nukopijuotas failas nesutampa - paleiskite is naujo.
+            del "!GK_TMP!" >nul 2>&1
+        ) else (
+            move /Y "!GK_TMP!" "%HOME_DIR%\packs\lt_ui.bin" >nul 2>&1
+            fc /b "%PKG%\packs\lt_ui.bin" "%HOME_DIR%\packs\lt_ui.bin" >nul 2>&1
+            if errorlevel 1 (
+                echo   KLAIDA: nepavyko uzbaigti kopijavimo - paleiskite is naujo.
+            ) else (
+                echo   [%HOME_LABEL%] Atnaujintas lt_ui.bin
+            )
+        )
+    ) else (
+        echo   KLAIDA: kopijavimas nepavyko arba per ilgai trunka - paleiskite is naujo.
+        del "!GK_TMP!" >nul 2>&1
+    )
+    if exist "!GK_DONE!" del "!GK_DONE!" >nul 2>&1
 )
+echo   [OK] Baigta: %HOME_LABEL%
+title GTA KAUNAS 2
 exit /b 0
