@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## 0.4.21 — 2026-12-16
+
+- **Vienas failas:** visas diegimas ir atnaujinimas dabar yra pačiame `GTA KAUNAS 2.cmd` — atskiri `Atnaujinti.ps1` ir `Diegti.ps1` failai nebereikalingi ir pakete jų nebėra. Paleidimo metu `.cmd` pats paleidžia savo vidinę PowerShell logiką (su SHA-256 patikromis, procentais ir aiškia „VISKAS BAIGTA“ pabaiga).
+- Atnaujinant paketą naujasis `.cmd` įdiegiamas uždarius langą, o pats diegimas jau būna baigtas tame pačiame lange — „paleiskite dar kartą“ vis tiek nereikia. Senesnėse kopijose likę `Atnaujinti.ps1` / `Diegti.ps1` / `UPDATE_PENDING.txt` naujasis diegiklis tyliai pašalina.
+- Jei atnaujinat iš 0.4.20 ar senesnės kopijos, pirmą kartą dar veiks tos kopijos failai (jų pakeisti diske neįmanoma); nuo kito paleidimo liks tik vienas `GTA KAUNAS 2.cmd`.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.17–v0.4.20; 556 744 eilutės).
+
 ## 0.4.20 — 2026-12-16
 
 - Diegiklis perrašytas į **vieno lango srautą**: `GTA KAUNAS 2.cmd` liko plonas ir stabilus, o visas darbas vyksta PowerShell’e (`Atnaujinti.ps1` → `Diegti.ps1`). Dingo savęs perrašinėjimas, tylus PowerShell keitiklis ir klaidinantis „Paleiskite GTA KAUNAS 2.cmd dar kartą“.

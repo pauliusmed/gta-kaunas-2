@@ -8,7 +8,7 @@
 
 # GTA Kaunas 2
 
-Neoficialus lietuvių kalbos vertimo modas (beta `0.4.20`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus lietuvių kalbos vertimo modas (beta `0.4.21`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
@@ -38,9 +38,7 @@ Ko modas **nedaro**:
 
 ## Struktūra
 
-- `GTA KAUNAS 2.cmd` — plonas, nekintantis paleidiklis: iškviečia `Atnaujinti.ps1` tame pačiame lange.
-- `Atnaujinti.ps1` — patikrina GitHub leidimą, atsiunčia ir patikrina SHA-256, pakeičia paketo failus (be „paleiskite dar kartą“) ir perduoda darbą `Diegti.ps1`.
-- `Diegti.ps1` — randa CNF, Vodka ir custom namus, lygina esamų failų SHA-256, kopijuoja `lt_hook.dll` ir `lt_ui.bin` su pažangos procentais, rodo aiškų galutinį rezultatą.
+- `GTA KAUNAS 2.cmd` — vienintelis diegiklio failas: patikrina naujinimą (atsisiuntimas su procentais, SHA-256), randa CNF, Vodka ir custom namus, lygina SHA-256, kopijuoja `lt_hook.dll` ir `lt_ui.bin` su pažangos procentais ir rodo aiškų galutinį rezultatą. Jokių atskirų scenarijaus failų nereikia.
 - `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
 - `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 744 eilutės).
