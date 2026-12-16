@@ -372,7 +372,11 @@ function Schedule-CmdSwap {
     if ($pp) {
         $ids.Add([string]$pp)
         try { $gp = (Get-CimInstance Win32_Process -Filter "ProcessId=$pp").ParentProcessId } catch { }
-        if ($gp) { $ids.Add([string]$gp) }
+        if ($gp) {
+            try {
+                if ((Get-Process -Id $gp -ErrorAction Stop).ProcessName -ieq 'cmd') { $ids.Add([string]$gp) }
+            } catch { }
+        }
     }
     $newEsc = $NewCmdPath.Replace("'", "''")
     $cmdEsc = $cmdPath.Replace("'", "''")
@@ -503,9 +507,13 @@ function Remove-ObsoleteFiles {
         $p = Join-Path $script:pkg $name
         if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
     }
+    # Vaikiniame rezime (gk-update.cmd pats save paleido) savo failo trinti negalima -
+    # ji pasalins swap'eris po sekmes arba kitas paleidimas.
     if ($env:GK_CHILD -ne '1') {
-        $p = Join-Path $script:pkg 'GTA KAUNAS 2.cmd.gk-new'
-        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+        foreach ($name in @('gk-update.cmd', 'GTA KAUNAS 2.cmd.gk-new')) {
+            $p = Join-Path $script:pkg $name
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+        }
     }
 }
 
