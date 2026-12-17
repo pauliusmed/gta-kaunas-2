@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.22 — 2026-12-17
+
+- **Nauji vertimai:** sujungti `lt/control-kontekstas` šakos darbai (UI audito 2026-12-09..2026-12-15 bangos; į `main` per gta6-lt PR #12). Paketas: **557 368 eilučių** (buvo 556 744), `lt_ui.bin` SHA-256 `521CB27402D69B7B6D6A8992792696D89EE099831352558D98F0A6180DA72313`, dydis 28 818 142 B. `lt_hook.dll` nepakito.
+- Paketo surinkimas: visa workflow'e numatyta eiga (delta taikymas, paketo surinkimas, verify_pack) atlikta lokaliai, nes GitHub Actions buvo sustabdytas billing'o; gautas hash sutampa su workflow'e įtvirtintu laukiamu `521cb274…`, `verify_pack problems=0`.
+- Pereinamojo tilto failai (`Atnaujinti.ps1`, `gk-update.cmd`) pakete dar paliekami; jie bus pašalinti nuo 0.4.23.
+
 ## 0.4.21 — 2026-12-16
 
 - **Vienas failas:** visas diegimas ir atnaujinimas dabar yra pačiame `GTA KAUNAS 2.cmd` — atskiri `Atnaujinti.ps1` ir `Diegti.ps1` failai nebereikalingi ir pakete jų nebėra. Paleidimo metu `.cmd` pats paleidžia savo vidinę PowerShell logiką (su SHA-256 patikromis, procentais ir aiškia „VISKAS BAIGTA“ pabaiga).
