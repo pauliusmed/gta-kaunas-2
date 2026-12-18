@@ -8,13 +8,18 @@
 
 # GTA Kaunas 2
 
-Neoficialus lietuvių kalbos vertimo modas (beta `0.4.21`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus lietuvių kalbos vertimo modas (beta `0.4.22`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
+## Atsisiuntimas (v0.4.22)
+
+- **[Atsisiųsti visą paketą (ZIP, 15,5 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.22/gta-kaunas-2-v0.4.22.zip)** — išskleisk ir paleisk `GTA KAUNAS 2.cmd`.
+- **[Atsisiųsti tik vertimo paketą `lt_ui.bin` (28,8 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.22/lt_ui.bin)** — skirtas greitam atnaujinimui į esamą paketo aplanką `packs\lt_ui.bin`.
+
 ## Kas tai
 
-GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **556 744 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
+GTA KAUNAS 2 žaidimą „perkelia“ į lietuvių kalbą: **557 368 ekrano eilutės** — meniu, telefono žinutės, nustatymai, parduotuvės, transporto pavadinimai, užduočių ir veiklų užrašai bei subtitrai — rodomos lietuviškai. Taip lengviau sekti istoriją, suprasti, ką rašo telefonas ir ką sako veikėjai, ir ką reiškia užrašai bei slengas ten, kur anglų kalba stabdo žaidimą.
 
 Pavadinimas ir idėja — iš **GTA Kaunas**: legendinio lietuviško modo, kuris 2005–2006 m. GTA Vice City veiksmą perkėlė į Kauną — su lietuviškais tekstais ir lietuvišku radiju. GTA KAUNAS 2 tą pačią tradiciją tęsia ant Xbox build'o: žaidimas tekstais ir subtitrais tampa lietuviškas. Kaip ir anuomet, čia nėra jokių žaidimo failų ir jokių įrašytų balsų: tik eilučių vertimas, paruoštas entuziastų.
 
