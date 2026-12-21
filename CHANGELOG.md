@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## 0.4.23 — 2026-12-21
+
+- **Naujas Vodka namas:** diegiklis dabar automatiškai randa ir `%LOCALAPPDATA%\vodka` (naujas Vodka duomenų namas po AmericasLauncher/Vodka atnaujinimo) — vertimą įdiegia ir ten, ne tik senajame runner’yje ar CNF namuose. Rankinis kelio įrašymas (aplankas su `vodka.exe`) vis dar veikia.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.22; 557 368 eilučių, `lt_ui.bin` SHA-256 `521CB27402D69B7B6D6A8992792696D89EE099831352558D98F0A6180DA72313`).
+- Pereinamojo tilto failai (`Atnaujinti.ps1`, `gk-update.cmd`) pakete nebėra — nuo šios versijos; senose kopijose juos paleidimo metu pašalina pats diegiklis.
+
 ## 0.4.22 — 2026-12-17
 
 - **Nauji vertimai:** sujungti `lt/control-kontekstas` šakos darbai (UI audito 2026-12-09..2026-12-15 bangos; į `main` per gta6-lt PR #12). Paketas: **557 368 eilučių** (buvo 556 744), `lt_ui.bin` SHA-256 `521CB27402D69B7B6D6A8992792696D89EE099831352558D98F0A6180DA72313`, dydis 28 818 142 B. `lt_hook.dll` nepakito.

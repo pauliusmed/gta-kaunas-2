@@ -223,6 +223,10 @@ function Find-Homes {
     if (Test-Path -LiteralPath (Join-Path $customDir 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $customDir -Label 'Vodka custom' -Vodka $true
     }
+    $vodkaLocal = Join-Path $localApp 'vodka'
+    if (Test-Path -LiteralPath (Join-Path $vodkaLocal 'vodka.exe') -PathType Leaf) {
+        Add-Home -Path $vodkaLocal -Label 'Vodka naujas' -Vodka $true
+    }
     $cnfCommunity = Join-Path $localApp 'CNF-Larp-Community'
     if (Test-Path -LiteralPath (Join-Path $cnfCommunity 'bin\larp.exe') -PathType Leaf) {
         Add-Home -Path $cnfCommunity -Label 'CNF LARP' -Vodka $false

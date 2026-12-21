@@ -8,14 +8,14 @@
 
 # GTA Kaunas 2
 
-Neoficialus lietuvių kalbos vertimo modas (beta `0.4.22`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus lietuvių kalbos vertimo modas (beta `0.4.23`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
-## Atsisiuntimas (v0.4.22)
+## Atsisiuntimas (v0.4.23)
 
-- **[Atsisiųsti visą paketą (ZIP, 15,5 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.22/gta-kaunas-2-v0.4.22.zip)** — išskleisk ir paleisk `GTA KAUNAS 2.cmd`.
-- **[Atsisiųsti tik vertimo paketą `lt_ui.bin` (28,8 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.22/lt_ui.bin)** — skirtas greitam atnaujinimui į esamą paketo aplanką `packs\lt_ui.bin`.
+- **[Atsisiųsti visą paketą (ZIP, 15,5 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.23/gta-kaunas-2-v0.4.23.zip)** — išskleisk ir paleisk `GTA KAUNAS 2.cmd`.
+- **[Atsisiųsti tik vertimo paketą `lt_ui.bin` (28,8 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.23/lt_ui.bin)** — skirtas greitam atnaujinimui į esamą paketo aplanką `packs\lt_ui.bin`.
 
 ## Kas tai
 
