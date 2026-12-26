@@ -209,23 +209,34 @@ function Find-Homes {
     if (Test-Path -LiteralPath (Join-Path $vodkaMain 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $vodkaMain -Label 'Vodka' -Vodka $true
     }
+    if (Test-Path -LiteralPath (Join-Path $vodkaMain 'vodka-continued.exe') -PathType Leaf) {
+        Add-Home -Path $vodkaMain -Label 'Vodka Continued' -Vodka $true
+    }
     $sourcesDir = Join-Path $localApp 'AmericasLauncher\sources'
     if (Test-Path -LiteralPath $sourcesDir -PathType Container) {
         foreach ($dir in @(Get-ChildItem -LiteralPath $sourcesDir -Directory)) {
             if ($dir.Name -ieq 'vodka') { continue }
             $cand = Join-Path $dir.FullName 'target\release'
-            if (Test-Path -LiteralPath (Join-Path $cand 'vodka.exe') -PathType Leaf) {
+            if (Test-Path -LiteralPath (Join-Path $cand 'vodka-continued.exe') -PathType Leaf) {
+                Add-Home -Path $cand -Label 'Vodka Continued custom' -Vodka $true
+            } elseif (Test-Path -LiteralPath (Join-Path $cand 'vodka.exe') -PathType Leaf) {
                 Add-Home -Path $cand -Label 'Vodka custom' -Vodka $true
             }
         }
     }
     $customDir = Join-Path $localApp 'AmericasLauncher\releases\custom'
-    if (Test-Path -LiteralPath (Join-Path $customDir 'vodka.exe') -PathType Leaf) {
+    if (Test-Path -LiteralPath (Join-Path $customDir 'vodka-continued.exe') -PathType Leaf) {
+        Add-Home -Path $customDir -Label 'Vodka Continued custom' -Vodka $true
+    } elseif (Test-Path -LiteralPath (Join-Path $customDir 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $customDir -Label 'Vodka custom' -Vodka $true
     }
     $vodkaLocal = Join-Path $localApp 'vodka'
     if (Test-Path -LiteralPath (Join-Path $vodkaLocal 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $vodkaLocal -Label 'Vodka naujas' -Vodka $true
+    }
+    $vodkaContLocal = Join-Path $localApp 'vodka-continued'
+    if (Test-Path -LiteralPath (Join-Path $vodkaContLocal 'vodka-continued.exe') -PathType Leaf) {
+        Add-Home -Path $vodkaContLocal -Label 'Vodka Continued' -Vodka $true
     }
     $cnfCommunity = Join-Path $localApp 'CNF-Larp-Community'
     if (Test-Path -LiteralPath (Join-Path $cnfCommunity 'bin\larp.exe') -PathType Leaf) {
@@ -240,16 +251,18 @@ function Find-Homes {
 }
 
 function Prompt-Home {
-    Write-Warn "Nerastas nei CNF LARP, nei Vodka aplankas."
-    $answer = Read-Host "  Įveskite LARP arba Vodka aplanko kelią (jei nežinote - palikite tuščią ir spauskite Enter)"
+    Write-Warn "Nerastas nei CNF LARP, nei Vodka / Vodka Continued aplankas."
+    $answer = Read-Host "  Įveskite LARP, Vodka arba Vodka Continued aplanko kelią (jei nežinote - palikite tuščią ir spauskite Enter)"
     if ([string]::IsNullOrWhiteSpace($answer)) { return }
     $p = $answer.Trim().Trim('"').Trim("'")
-    if (Test-Path -LiteralPath (Join-Path $p 'vodka.exe') -PathType Leaf) {
+    if (Test-Path -LiteralPath (Join-Path $p 'vodka-continued.exe') -PathType Leaf) {
+        Add-Home -Path $p -Label 'Vodka Continued' -Vodka $true
+    } elseif (Test-Path -LiteralPath (Join-Path $p 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $p -Label 'Vodka' -Vodka $true
     } elseif (Test-Path -LiteralPath (Join-Path $p 'bin\larp.exe') -PathType Leaf) {
         Add-Home -Path $p -Label 'CNF LARP' -Vodka $false
     } else {
-        Write-Warn "Nurodytame aplanke nerastas nei vodka.exe, nei bin\larp.exe."
+        Write-Warn "Nurodytame aplanke nerastas nei vodka.exe, nei vodka-continued.exe, nei bin\larp.exe."
     }
 }
 
@@ -312,8 +325,8 @@ function Invoke-Install {
     Find-Homes
     if ($script:homes.Count -eq 0) { Prompt-Home }
     if ($script:homes.Count -eq 0) {
-        Write-Err "Nerastas nei LARP (CNF), nei Vodka aplankas."
-        Write-Host "  Įsitikinkite, kad žaidimą paleidžiate per LARP arba Vodka, ir paleiskite GTA KAUNAS 2.cmd dar kartą." -ForegroundColor Yellow
+        Write-Err "Nerastas nei LARP (CNF), nei Vodka / Vodka Continued aplankas."
+        Write-Host "  Įsitikinkite, kad žaidimą paleidžiate per LARP arba Vodka (Vodka Continued), ir paleiskite GTA KAUNAS 2.cmd dar kartą." -ForegroundColor Yellow
         return 1
     }
 

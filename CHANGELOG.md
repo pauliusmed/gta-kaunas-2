@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## 0.4.24 — 2026-12-26
+
+- **Vodka Continued namai:** diegiklis dabar automatiškai randa ir Vodka Continued namus (`%LOCALAPPDATA%\vodka-continued` su `vodka-continued.exe`, AmericasLauncher custom runnerius su `vodka-continued.exe` ir `releases\custom`) — vertimą įdiegia ir ten, į `mods\` + `packs\` + `lt_ui.bin` šalia exe, kaip į senosios Vodkos namus. Rankinis kelio įrašymas dabar priima ir aplanką su `vodka-continued.exe`.
+- Vertimo eilutės ir `lt_hook.dll` nepakito (tas pats paketas kaip v0.4.23; 557 368 eilučių, `lt_ui.bin` SHA-256 `521CB27402D69B7B6D6A8992792696D89EE099831352558D98F0A6180DA72313`, `lt_hook.dll` SHA-256 `8D032EB0C74F4068ACF71C0FC65A7BD684C247E317DD771A7A8C935CFA32F2AF`). Keičiasi tik diegiklio namų paieška ir tekstai.
+
 ## 0.4.23 — 2026-12-21
 
 - **Naujas Vodka namas:** diegiklis dabar automatiškai randa ir `%LOCALAPPDATA%\vodka` (naujas Vodka duomenų namas po AmericasLauncher/Vodka atnaujinimo) — vertimą įdiegia ir ten, ne tik senajame runner’yje ar CNF namuose. Rankinis kelio įrašymas (aplankas su `vodka.exe`) vis dar veikia.

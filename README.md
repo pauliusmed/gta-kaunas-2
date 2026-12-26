@@ -8,14 +8,14 @@
 
 # GTA Kaunas 2
 
-Neoficialus lietuvių kalbos vertimo modas (beta `0.4.23`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka**.
+Neoficialus lietuvių kalbos vertimo modas (beta `0.4.24`), skirtas Xbox Series X|S kopijai, paleidžiamai Windows aplinkoje per **LARP (CNF)** arba **Vodka** (įskaitant **Vodka Continued**).
 
 > **Pastaba:** Projektas nesusijęs su „Rockstar Games“ ar „Take-Two Interactive“. Repozitorijoje **nėra jokių žaidimo failų**. Oficialūs leidimai — tik [Releases](https://github.com/pauliusmed/gta-kaunas-2/releases).
 
-## Atsisiuntimas (v0.4.23)
+## Atsisiuntimas (v0.4.24)
 
-- **[Atsisiųsti visą paketą (ZIP, 15,5 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.23/gta-kaunas-2-v0.4.23.zip)** — išskleisk ir paleisk `GTA KAUNAS 2.cmd`.
-- **[Atsisiųsti tik vertimo paketą `lt_ui.bin` (28,8 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.23/lt_ui.bin)** — skirtas greitam atnaujinimui į esamą paketo aplanką `packs\lt_ui.bin`.
+- **[Atsisiųsti visą paketą (ZIP, 15,5 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.24/gta-kaunas-2-v0.4.24.zip)** — išskleisk ir paleisk `GTA KAUNAS 2.cmd`.
+- **[Atsisiųsti tik vertimo paketą `lt_ui.bin` (28,8 MB)](https://github.com/pauliusmed/gta-kaunas-2/releases/download/v0.4.24/lt_ui.bin)** — skirtas greitam atnaujinimui į esamą paketo aplanką `packs\lt_ui.bin`.
 
 ## Kas tai
 
@@ -26,25 +26,25 @@ Pavadinimas ir idėja — iš **GTA Kaunas**: legendinio lietuviško modo, kuris
 Ko modas **nedaro**:
 
 - Veikėjų balsai lieka anglų kalba (modas neperkalba žaidimo), bet **subtitrai rodomi lietuviškai** — dialogus girdi angliškai, o skaitai lietuviškai. Visa žaidimo sąsaja ir ekrano užrašai (telefonas, meniu, parduotuvės) taip pat lietuviški.
-- Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) arba Vodka sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
+- Nėra atskiras žaidimas ir **veikti vienas negali**: reikia turėti teisėtai įgytą Xbox Series X|S kopiją ir ją paleisti kompiuteryje per LARP (CNF) arba Vodka (Vodka Continued) sluoksnį. Jei žaidimo kompiuteryje nepaleidi — šis modas tau nereikalingas.
 
 ## Reikalavimai
 
 - Teisėtai turima Xbox Series X|S kopija (palaikomas build'as tikrinamas paleidimo metu).
 - Windows 10/11 x64.
-- Žaidimas, paleidžiamas per **LARP (CNF)** (NVIDIA arba AMD build'as) arba **Vodka** (AmericasLauncher). GPU reikalavimus kelia pats sluoksnis (pvz. Vodkai reikia NVIDIA RTX), o modas veikia ten, kur žaidimas veikia. Veikia ir AmericasLauncher custom runnerių namuose bei **BluTiger `larp-amd-rdna1`** (RDNA1) build'uose, įdėtuose į pilną CNF/Vodka namą.
+- Žaidimas, paleidžiamas per **LARP (CNF)** (NVIDIA arba AMD build'as) arba **Vodka** / **Vodka Continued** (AmericasLauncher). GPU reikalavimus kelia pats sluoksnis (pvz. Vodkai reikia NVIDIA RTX), o modas veikia ten, kur žaidimas veikia. Veikia ir AmericasLauncher custom runnerių namuose bei **BluTiger `larp-amd-rdna1`** (RDNA1) build'uose, įdėtuose į pilną CNF/Vodka namą.
 
 ## Paleidimas
 
 1. Išpakuokite paketą bet kur, kur jo neperrašys LARP atnaujinimas.
-2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — viename lange jis suras LARP (CNF), Vodka ir custom (pvz. BluTiger) aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs su procentais, patikrins SHA-256 ir atsinaujins tame pačiame lange be „paleiskite dar kartą“), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą. Pabaigoje pamatysite „VISKAS BAIGTA“ (arba aiškų klaidos paaiškinimą) — tada langą galima uždaryti.
+2. Dukart paspauskite **`GTA KAUNAS 2.cmd`** — viename lange jis suras LARP (CNF), Vodka, Vodka Continued ir custom (pvz. BluTiger) aplankus, patikrins, ar nėra naujesnio vertimo (jei yra internetas, atsisiųs su procentais, patikrins SHA-256 ir atsinaujins tame pačiame lange be „paleiskite dar kartą“), ir įdiegs `lt_hook.dll` bei `lt_ui.bin` į kiekvieną rastą namą. Pabaigoje pamatysite „VISKAS BAIGTA“ (arba aiškų klaidos paaiškinimą) — tada langą galima uždaryti.
 3. Žaidimą paleiskite įprastai per savo LARP paleidikį (batch žaidimo nepaleidžia).
 4. Žaidime atidarykite meniu arba telefoną iš naujo — eilutės bus lietuviškos.
 
 ## Struktūra
 
-- `GTA KAUNAS 2.cmd` — vienintelis diegiklio failas: patikrina naujinimą (atsisiuntimas su procentais, SHA-256), randa CNF, Vodka ir custom namus, lygina SHA-256, kopijuoja `lt_hook.dll` ir `lt_ui.bin` su pažangos procentais ir rodo aiškų galutinį rezultatą. Jokių atskirų scenarijaus failų nereikia.
+- `GTA KAUNAS 2.cmd` — vienintelis diegiklio failas: patikrina naujinimą (atsisiuntimas su procentais, SHA-256), randa CNF, Vodka, Vodka Continued ir custom namus, lygina SHA-256, kopijuoja `lt_hook.dll` ir `lt_ui.bin` su pažangos procentais ir rodo aiškų galutinį rezultatą. Jokių atskirų scenarijaus failų nereikia.
 - `version.txt` — paketo versija (naudojama pilnam naujinimui).
 - `mods/lt_hook.dll` — vykdymo laiko vertimo hook'as (`hook/` — GPL-3.0 šaltinis).
-- `packs/lt_ui.bin` — lietuviškų eilučių paketas (556 744 eilutės).
+- `packs/lt_ui.bin` — lietuviškų eilučių paketas (557 368 eilutės).
 - `tools/legacy/` — seni atsarginiai paleidėjai (nenaudoti).
