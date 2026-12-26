@@ -238,6 +238,12 @@ function Find-Homes {
     if (Test-Path -LiteralPath (Join-Path $vodkaContLocal 'vodka-continued.exe') -PathType Leaf) {
         Add-Home -Path $vodkaContLocal -Label 'Vodka Continued' -Vodka $true
     }
+    $lmbLocal = Join-Path $localApp 'larp-more-better'
+    if (Test-Path -LiteralPath (Join-Path $lmbLocal 'bin\larp.exe') -PathType Leaf) {
+        Add-Home -Path $lmbLocal -Label 'Larp More Better' -Vodka $false
+        $larpShared = Join-Path $localApp 'larp'
+        Add-Home -Path $larpShared -Label 'Larp More Better (bendri modai)' -Vodka $false
+    }
     $cnfCommunity = Join-Path $localApp 'CNF-Larp-Community'
     if (Test-Path -LiteralPath (Join-Path $cnfCommunity 'bin\larp.exe') -PathType Leaf) {
         Add-Home -Path $cnfCommunity -Label 'CNF LARP' -Vodka $false
@@ -251,8 +257,8 @@ function Find-Homes {
 }
 
 function Prompt-Home {
-    Write-Warn "Nerastas nei CNF LARP, nei Vodka / Vodka Continued aplankas."
-    $answer = Read-Host "  Įveskite LARP, Vodka arba Vodka Continued aplanko kelią (jei nežinote - palikite tuščią ir spauskite Enter)"
+    Write-Warn "Nerastas nei CNF LARP, nei Vodka / Vodka Continued, nei Larp More Better aplankas."
+    $answer = Read-Host "  Įveskite LARP, Vodka, Vodka Continued arba Larp More Better aplanko kelią (jei nežinote - palikite tuščią ir spauskite Enter)"
     if ([string]::IsNullOrWhiteSpace($answer)) { return }
     $p = $answer.Trim().Trim('"').Trim("'")
     if (Test-Path -LiteralPath (Join-Path $p 'vodka-continued.exe') -PathType Leaf) {
@@ -260,7 +266,12 @@ function Prompt-Home {
     } elseif (Test-Path -LiteralPath (Join-Path $p 'vodka.exe') -PathType Leaf) {
         Add-Home -Path $p -Label 'Vodka' -Vodka $true
     } elseif (Test-Path -LiteralPath (Join-Path $p 'bin\larp.exe') -PathType Leaf) {
-        Add-Home -Path $p -Label 'CNF LARP' -Vodka $false
+        if (Test-Path -LiteralPath (Join-Path $p 'larp-launcher.exe') -PathType Leaf) {
+            Add-Home -Path $p -Label 'Larp More Better' -Vodka $false
+            Add-Home -Path (Join-Path $env:LOCALAPPDATA 'larp') -Label 'Larp More Better (bendri modai)' -Vodka $false
+        } else {
+            Add-Home -Path $p -Label 'CNF LARP' -Vodka $false
+        }
     } else {
         Write-Warn "Nurodytame aplanke nerastas nei vodka.exe, nei vodka-continued.exe, nei bin\larp.exe."
     }
@@ -325,8 +336,8 @@ function Invoke-Install {
     Find-Homes
     if ($script:homes.Count -eq 0) { Prompt-Home }
     if ($script:homes.Count -eq 0) {
-        Write-Err "Nerastas nei LARP (CNF), nei Vodka / Vodka Continued aplankas."
-        Write-Host "  Įsitikinkite, kad žaidimą paleidžiate per LARP arba Vodka (Vodka Continued), ir paleiskite GTA KAUNAS 2.cmd dar kartą." -ForegroundColor Yellow
+        Write-Err "Nerastas nei LARP (CNF), nei Vodka / Vodka Continued, nei Larp More Better aplankas."
+        Write-Host "  Įsitikinkite, kad žaidimą paleidžiate per LARP, Vodka (Vodka Continued) arba Larp More Better, ir paleiskite GTA KAUNAS 2.cmd dar kartą." -ForegroundColor Yellow
         return 1
     }
 
